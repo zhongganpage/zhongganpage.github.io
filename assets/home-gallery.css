@@ -971,10 +971,11 @@ body>section>.w3-threequarter{float:none;width:auto;min-width:0;margin-left:var(
   margin:clamp(14px,3vh,36px) auto 0;padding:0 clamp(0px,1.1vw,24px)}
 #gallery{position:relative;isolation:isolate;display:flex;flex-direction:column;container-type:inline-size}
 .gallery-view{position:relative;overflow:hidden;cursor:grab}
-/* A clipped cover or figure can be the nearest scrolling ancestor of a tap. */
-.w3-threequarter:has(.nav-center .tablink:first-child.nav-active),
-#home-panel,.gallery-view,.gallery-view :is(.cover,#proof-art,.picture,.picture-toggle,.go){
-  touch-action:pan-y pinch-zoom}
+.gallery-backdrop{display:none}
+/* The browser chooses its scroll direction at touch-down. Apply this to
+   every gallery surface immediately, even while the figures are loading. */
+#home-panel,.gallery-backdrop,.gallery-view,.gallery-view :is(.cover,#proof-art,.picture,.picture-toggle,.go){
+  touch-action:pan-y;touch-action:pan-y pinch-zoom}
 .gallery-view.is-dragging{cursor:grabbing;user-select:none}
 .gallery-topic{width:100%;position:absolute;top:0;left:0;transform:translateX(100%);backface-visibility:hidden}
 .gallery-topic[aria-hidden=true]{visibility:hidden;pointer-events:none}
@@ -1229,9 +1230,12 @@ html:has(#picture-viewer[open]){overflow:hidden}
   .content-container>.panel{width:100%}
 }
 @media(width < 1024px){
-  /* Keep vertical scrolling and pinch zoom native, including the part of the
-     page exposed when the browser toolbar retracts under a short topic. */
-  html:has(.nav-center .tablink:first-child.nav-active){touch-action:pan-y pinch-zoom}
+  /* The white area belongs to Home, and extends to the bottom of the
+     full-height column even for a short topic. Keep the cards above it. */
+  body>section>.w3-threequarter{position:relative;isolation:isolate}
+  .gallery-backdrop{display:block;position:absolute;inset:0;z-index:0;cursor:pointer;
+    user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  #gallery{z-index:1}
   .gallery-controls{display:none}
   .w3-hide-small{display:none!important}
   #profile{position:relative;inset:auto;width:100%;height:auto;overflow:visible;padding:0;

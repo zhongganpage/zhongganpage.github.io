@@ -79,6 +79,12 @@
   const gallery = document.getElementById('gallery');
   const viewport = gallery.querySelector('.gallery-view');
   const surface = gallery.closest('.w3-threequarter') || viewport;
+  // The empty portion has a real touch target as soon as the gallery is
+  // interactive. It hides with Home and does not depend on window.load.
+  const backdrop=document.createElement('div');
+  backdrop.classList.add('gallery-backdrop');
+  backdrop.setAttribute('aria-hidden','true');
+  gallery.before(backdrop);
   const slides = Array.from(gallery.querySelectorAll('.gallery-topic'));
   const topics = Array.from(gallery.querySelectorAll('.topic-select button'));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -305,6 +311,7 @@
       clientY>=viewport.getBoundingClientRect().top && isBackground(event));
   }
   function isBackground({target,clientY}){
+    if(target===backdrop)return true;
     if(target.closest('a,button,figure,figcaption,header,footer,form,video,audio,summary,[role="button"],[contenteditable]'))return false;
     if(surface.contains(target) && target.contains(viewport))return true;
     if(viewport.contains(target) && target.matches('div,section,main,article'))return true;
@@ -341,6 +348,14 @@
     drag={id:e.pointerId,touch,x:e.clientX,y:e.clientY,time:performance.now(),offset:0,locked:false,
           background:isBackground(e)};
   });
+  // Keep Chrome from taking over a horizontal drag on the blank area.
+  // Only the backdrop needs this guard. Pointer events drive the animation.
+  backdrop.addEventListener('touchmove',e=>{
+    if(!drag?.touch || !e.cancelable || e.touches.length!==1)return;
+    const finger=e.touches[0];
+    const dx=Math.abs(finger.clientX-drag.x),dy=Math.abs(finger.clientY-drag.y);
+    if(dx>=8 && dx>dy)e.preventDefault();
+  },{passive:false});
   window.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.id)return;
     const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
