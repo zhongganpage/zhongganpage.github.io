@@ -78,6 +78,7 @@
 (() => {
   const gallery = document.getElementById('gallery');
   const viewport = gallery.querySelector('.gallery-view');
+  const surface = gallery.closest('.w3-threequarter') || viewport;
   const slides = Array.from(gallery.querySelectorAll('.gallery-topic'));
   const topics = Array.from(gallery.querySelectorAll('.topic-select button'));
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -291,17 +292,30 @@
   viewport.addEventListener('click',e=>{
     if(moved && e.detail!==0 && e.target.closest('a'))e.preventDefault();
   });
-  viewport.addEventListener('pointerdown',e=>{
+  // The same gesture can start on a slide, in the gutters, or on the white
+  // area below it. Leave navigation, open overlays and other sections alone.
+  function acceptsGesture(target){
+    return !viewer.open && gallery.getClientRects().length &&
+      !target.closest('.desktop-nav,.gallery-controls,dialog,nav,input,textarea,select') &&
+      !document.getElementById('profile')?.classList.contains('is-open') &&
+      document.getElementById('menu-toggle')?.getAttribute('aria-expanded')!=='true';
+  }
+  function isBackground(target){
+    return target===surface || target===viewport || target===gallery ||
+      target.matches('.content-container,#home-panel,.gallery-topic,.cover,.image-row');
+  }
+  surface.addEventListener('pointerdown',e=>{
     const touch=e.pointerType==='touch';
     if(!e.isPrimary){
       if(touch && drag?.touch)finish({pointerId:drag.id},true);
       return;
     }
-    if(e.button!==0 || drag)return;
+    if(e.button!==0 || drag || !acceptsGesture(e.target))return;
     moved=false;
     if(!touch && e.target.closest('a'))return;
     if(tween)tween();
-    drag={id:e.pointerId,touch,x:e.clientX,y:e.clientY,time:performance.now(),offset:0,locked:false};
+    drag={id:e.pointerId,touch,x:e.clientX,y:e.clientY,time:performance.now(),offset:0,locked:false,
+          background:isBackground(e.target)};
   });
   window.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.id)return;
@@ -336,7 +350,7 @@
   });
   function finish(e,cancelled=false){
     if(!drag||e.pointerId!==drag.id)return;
-    const {touch,locked,offset,time,x,y}=drag;
+    const {touch,locked,offset,time,x,y,background}=drag;
     drag=null;
     if(cancelled){
       moved=true;
@@ -345,10 +359,18 @@
     }
     // The last move can be well behind the finger at lift-off on a phone.
     const dx=e.clientX-x, dy=e.clientY-y;
+    const elapsed=performance.now()-time;
     if(Math.hypot(dx,dy)>9)moved=true;
+    if(background && !moved && elapsed<500 && isBackground(e.target) && acceptsGesture(e.target)){
+      const bounds=viewport.getBoundingClientRect();
+      // Do not also activate a card brought under the finger by this tap.
+      moved=true;
+      move(x<bounds.left+bounds.width/2?-1:1);
+      return;
+    }
     if(!locked && !touch)return;
     const traveled=Math.abs(dx);
-    const speed=traveled/Math.max(1,performance.now()-time);
+    const speed=traveled/Math.max(1,elapsed);
     const threshold=touch ? Math.min(36,Math.max(24,viewport.clientWidth*.08))
                           : Math.min(95,viewport.clientWidth*.14);
     const flick=touch ? traveled>=18 && speed>.3 : traveled>28 && speed>.42;
@@ -366,8 +388,9 @@
   });
   window.addEventListener('blur',()=>{if(drag){drag=null;clear()}});
   let dx=0,last=0,blocked=false;
-  viewport.addEventListener('wheel',e=>{
+  surface.addEventListener('wheel',e=>{
     if(e.ctrlKey||e.metaKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.4)return;
+    if(!acceptsGesture(e.target))return;
     e.preventDefault();
     const now=performance.now();
     if(now-last>185){dx=0;blocked=false}
