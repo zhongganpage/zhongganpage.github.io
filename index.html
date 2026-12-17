@@ -942,6 +942,24 @@
           <div class="research-section ai-repositories" style="margin-top: 2rem;">
             <h3 id="ai-repositories-target">AI-REPOSITORIES</h3>
             <div class="papers-list">
+              <!-- AI Repository 5 -->
+              <div class="paper-item" id="slop2steps" style="box-sizing: border-box;">
+                <div class="paper-title">
+                  <b><a href="https://github.com/zhongganpage/slop2steps" target="_blank" rel="noopener">slop2steps — Reading AI-generated papers one step at a time</a></b>
+                </div>
+                <div class="paper-meta">
+                  A Codex skill that turns long papers and reports into standalone Markdown study notes.
+                </div>
+                <div class="paper-abstract">
+                  In a proof, the two words “by compactness” can hide the hardest step. slop2steps explains which set is compact, why it is compact, and what follows. It flags gaps in the argument and reminds you what a symbol means when it reappears.
+                  <p>Give the agent a PDF, LaTeX file, or Markdown document and tell it what you already know. It arranges the material so you can read straight through. Open the note with a file-editing agent and type <code>go</code> for the next step. Ask a question at any point and the agent saves your question and its answer beneath that step.</p>
+                </div>
+                <div class="paper-links">
+                  <a class="paper-chip" href="https://github.com/zhongganpage/slop2steps" target="_blank" rel="noopener">GitHub</a>
+                  <a class="paper-chip" href="https://github.com/zhongganpage/slop2steps#install" target="_blank" rel="noopener">Install</a>
+                  <a class="paper-chip" href="https://github.com/zhongganpage/slop2steps/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
+                </div>
+              </div>
               <!-- AI Repository 4 -->
               <div class="paper-item">
                 <div class="paper-title">
@@ -1255,7 +1273,8 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
         var trigger;
         var returnBtn;
 
-        if (isResearch) {
+        // Keep links that are already formatted as chips.
+        if (isResearch && !card.querySelector('.paper-links .paper-chip')) {
           let paperLinks = card.querySelector('.paper-links');
           if (!paperLinks) {
             paperLinks = document.createElement('div');
@@ -1380,6 +1399,12 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
 
       function restorePanelFromHash() {
         let rawHash = window.location.hash.slice(1);
+        const project = document.getElementById(rawHash);
+        if (project && project.matches('.ai-repositories .paper-item')) {
+          originalShowPanel('research');
+          project.scrollIntoView({ block: 'center' });
+          return;
+        }
         let panelToShow = validPanels.includes(rawHash) ? rawHash : 'home';
         if (!validPanels.includes(rawHash)) {
           if (window.location.hash !== '#home') {
