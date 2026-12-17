@@ -1216,7 +1216,7 @@ html:has(#picture-viewer[open]){overflow:hidden}
   #home-panel{padding-inline:0}
   .content-container>.panel{width:100%}
 }
-@media(max-width:1023px){
+@media(width < 1024px){
   .gallery-controls{display:none}
   .w3-hide-small{display:none!important}
   #profile{position:relative;inset:auto;width:100%;height:auto;overflow:visible;padding:0;
@@ -1316,10 +1316,12 @@ html:has(#picture-viewer[open]){overflow:hidden}
   .content-container>.panel:not(#home-panel)>.w3-container{padding-inline:0}
   .content-container>.panel:not(#home-panel) h2{font-size:clamp(20px,4.3vw,25px)}
 }
-@media(min-width:680px) and (max-width:1023px){
+@media(680px <= width < 1024px){
   #research-panel .paper-links:has(>a:nth-child(5)){grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-@media(max-width:590px){
+/* Keep the reading card above the wordmark in narrow portrait windows,
+   even when zooming out makes the CSS viewport wider than a phone. */
+@media(max-width:590px), (width < 1024px) and (orientation:portrait){
   .cover{aspect-ratio:auto;display:flex;flex-direction:column;gap:clamp(14px,4.6cqw,25px);
     min-height:clamp(380px,calc(100svh - 198px),max(510px,159cqw));justify-content:space-evenly;
     padding:clamp(14px,4.5cqw,25px) 0 clamp(19px,6cqw,32px)}
@@ -1329,6 +1331,14 @@ html:has(#picture-viewer[open]){overflow:hidden}
   .actions{margin-top:clamp(14px,4.6cqw,21px);justify-content:center}
   .go{font-size:15px;min-width:174px;padding:9px 23px 10px 26px;gap:8px}
   #proof-art{position:relative;width:100%;height:auto;min-height:clamp(268px,86cqw,426px);margin:0}
+}
+@media(590px < width < 1024px) and (orientation:portrait){
+  .cover{min-height:clamp(510px,calc(100svh - 128px),1000px);
+    padding-block:clamp(14px,2.5svh,28px) clamp(20px,3.4svh,38px);gap:clamp(14px,2.8svh,28px)}
+  #proof-art{width:min(100%,68svh,720px);min-height:clamp(288px,52svh,585px)}
+  .intro h1{font-size:clamp(49px,7.7svh,76px)}
+  .intro p{margin-top:clamp(8px,1.6svh,18px)}
+  .actions{margin-top:clamp(12px,2.35svh,23px)}
 }
 @media(max-width:359px){
   .profile-head{padding-inline:10px;gap:4px}

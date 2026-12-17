@@ -118,7 +118,7 @@
   // scroll must never activate it, even if the browser also sends a click.
   let moved = false;
   const pictures = Array.from(gallery.querySelectorAll('.picture-toggle'));
-  const compact = matchMedia('(max-width: 1023px)');
+  const compact = matchMedia('(width < 1024px)');
   const viewer = document.getElementById('picture-viewer');
   const detailImage = document.getElementById('viewer-image');
   const detailTitle = document.getElementById('viewer-title');
