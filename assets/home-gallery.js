@@ -286,21 +286,35 @@
       e.preventDefault();if(!e.repeat)move(e.key==='ArrowRight'?1:-1);
     }
   });
+  // Swiping across the link should work like swiping across the rest of the
+  // card. A tap or keyboard activation still opens GitHub.
+  viewport.addEventListener('click',e=>{
+    if(moved && e.detail!==0 && e.target.closest('a'))e.preventDefault();
+  });
   viewport.addEventListener('pointerdown',e=>{
-    if(!e.isPrimary || e.button!==0 || e.target.closest('button:not(#proof-art):not(.picture-toggle),a') || drag) return;
+    const touch=e.pointerType==='touch';
+    if(!e.isPrimary){
+      if(touch && drag?.touch)finish({pointerId:drag.id},true);
+      return;
+    }
+    if(e.button!==0 || drag)return;
     moved=false;
+    if(!touch && e.target.closest('a'))return;
     if(tween)tween();
-    drag={id:e.pointerId,x:e.clientX,y:e.clientY,time:performance.now(),offset:0,locked:false};
+    drag={id:e.pointerId,touch,x:e.clientX,y:e.clientY,time:performance.now(),offset:0,locked:false};
   });
   window.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.id)return;
     const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
     if(!drag.locked){
-      if(Math.abs(dx)<7 && Math.abs(dy)<7)return;
+      const x=Math.abs(dx), y=Math.abs(dy);
+      // Give the thumb room to settle before deciding which axis it follows.
+      if(y>=12 && y>x*1.35){moved=true;drag=null;return}
+      if(x<8 || x<=y)return;
       moved=true;
-      if(Math.abs(dx)<Math.abs(dy)*1.15){drag=null;return}
       drag.locked=true;
-      viewport.setPointerCapture(e.pointerId);
+      // A finger already has implicit capture on the touched card.
+      if(!drag.touch)viewport.setPointerCapture(e.pointerId);
       viewport.classList.add('is-dragging');
       window.getSelection()?.removeAllRanges();
     }
@@ -322,18 +336,34 @@
   });
   function finish(e,cancelled=false){
     if(!drag||e.pointerId!==drag.id)return;
-    const {locked,offset,time,x,y}=drag;
-    if(cancelled || Math.hypot(e.clientX-x,e.clientY-y)>9) moved=true;
+    const {touch,locked,offset,time,x,y}=drag;
     drag=null;
-    if(!locked)return;
-    const traveled=Math.abs(offset);
-    const next = !cancelled && (traveled>Math.min(viewport.clientWidth*.14,95) ||
-                         (traveled>28 && traveled/(performance.now()-time)>.42));
-    show(active+(next?side:0),side,offset);
+    if(cancelled){
+      moved=true;
+      if(locked)show(active,side,offset);
+      return;
+    }
+    // The last move can be well behind the finger at lift-off on a phone.
+    const dx=e.clientX-x, dy=e.clientY-y;
+    if(Math.hypot(dx,dy)>9)moved=true;
+    if(!locked && !touch)return;
+    const traveled=Math.abs(dx);
+    const speed=traveled/Math.max(1,performance.now()-time);
+    const threshold=touch ? Math.min(36,Math.max(24,viewport.clientWidth*.08))
+                          : Math.min(95,viewport.clientWidth*.14);
+    const flick=touch ? traveled>=18 && speed>.3 : traveled>28 && speed>.42;
+    if(traveled>Math.abs(dy) && (traveled>=threshold || flick)){
+      const direction=dx<0?1:-1;
+      if(locked && direction!==side)clear();
+      show(active+direction,direction,direction===side?offset:0);
+    }else if(locked)show(active,side,offset);
   }
   window.addEventListener('pointerup',e=>finish(e));
   window.addEventListener('pointercancel',e=>finish(e,true));
-  viewport.addEventListener('lostpointercapture',e=>finish(e,true));
+  viewport.addEventListener('lostpointercapture',e=>{
+    // A child's loss of capture bubbles here and does not end the gesture.
+    if(e.target===viewport)finish(e,true);
+  });
   window.addEventListener('blur',()=>{if(drag){drag=null;clear()}});
   let dx=0,last=0,blocked=false;
   viewport.addEventListener('wheel',e=>{

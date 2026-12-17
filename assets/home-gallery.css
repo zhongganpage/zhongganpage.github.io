@@ -864,7 +864,7 @@ body * {
 /* Desktop profile rail and content area */
 :root{--gold:#ffc107;--ink:#101010;--rail:clamp(241px,19.8vw,360px)}
 html{scrollbar-gutter:stable;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;line-height:1.48}
+body{margin:0;line-height:1.48;background:#fff}
 body>section{display:flow-root}
 #profile{position:fixed;inset:0 auto 0 0;width:var(--rail);height:100vh;height:100dvh;
   display:flex;flex-direction:column;align-items:center;padding:clamp(18px,3vh,38px) clamp(18px,1.55vw,32px);
@@ -967,14 +967,17 @@ body>section>.w3-threequarter{float:none;width:auto;min-width:0;margin-left:var(
 #home-panel{width:100%;max-width:clamp(800px,calc(198svh - 355px),1400px);
   margin:clamp(14px,3vh,36px) auto 0;padding:0 clamp(0px,1.1vw,24px)}
 #gallery{position:relative;isolation:isolate;display:flex;flex-direction:column;container-type:inline-size}
-.gallery-view{position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;cursor:grab}
+.gallery-view{position:relative;overflow:hidden;cursor:grab}
+/* A clipped cover or figure can be the nearest scrolling ancestor of a tap. */
+.gallery-view,.gallery-view :is(.cover,#proof-art,.picture,.picture-toggle,.go){
+  touch-action:pan-y pinch-zoom}
 .gallery-view.is-dragging{cursor:grabbing;user-select:none}
 .gallery-topic{width:100%;position:absolute;top:0;left:0;transform:translateX(100%);backface-visibility:hidden}
 .gallery-topic[aria-hidden=true]{visibility:hidden;pointer-events:none}
 .gallery-topic:not([aria-hidden=true]){position:relative;transform:none}
 .gallery-topic.in-motion{visibility:visible}
 .gallery-topic img,.cover{user-select:none;-webkit-user-drag:none}
-.cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;width:100%;min-width:0;aspect-ratio:2.06;min-height:335px;background:radial-gradient(ellipse at 75% 23%,#fff 0,#fafafb 41%,transparent 75%),linear-gradient(125deg,#fafafa 0%,#f5f5f6 62%,#e8ebed 100%)}
+.cover{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;width:100%;min-width:0;aspect-ratio:2.06;min-height:335px;background:transparent}
 .intro{position:relative;z-index:1;padding-left:6.65%;margin-top:-1%;pointer-events:none}
 .intro h1{font:730 6.82cqw/1.14 Montserrat,sans-serif;letter-spacing:-.069em;margin:0;color:#0e0e10}
 .intro h1 span{color:#f8b800}
