@@ -1,780 +1,257 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
-  <meta charset="UTF-8" />
+
+<meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zhonggan Huang · personal website</title>
-  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <title>Zhonggan Huang · Home Gallery</title>
   <!--Montserrat font-->
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-  <script src="https://unpkg.com/feather-icons@4.28.0/dist/feather.min.js"></script>
-  <style>
-    body {
-      margin: 0 20px 20px 0;
-      font-family: sans-serif;
-      line-height: 1.4;
-    }
-    .image-section {
-      position: fixed;
-      top: 0;
-      left: 0;
-      bottom: 0;
-      width: 23%;
-      display: flex;
-      flex-direction: column;
-      background-color: #111;
-      color: #ffffff;
-      overflow-y: auto;
-      padding-top: 20px;
-    }
-    .image-section > img {
-      display: block;
-      margin: 0 auto;
-    }
-    #bottom-poem {
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      font-style: italic;
-      text-align: right;
-      color: #555;
-      margin: 2rem 0 1rem;
-      padding: 0;
-      background: transparent;
-    }
-    figure {
-      max-width: 1400px;
-      margin: 0 auto;
-      border: 1px solid #ccc;
-      padding: 10px;
-      background: #fafafa;
-    }
-    .image-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .subfigure {
-      flex: 1 1 0;
-      box-sizing: border-box;
-      text-align: center;
-      padding: 0;
-      min-width: 120px;
-    }
-    .subfigure img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border: 1px solid #ddd;
-    }
-    figcaption {
-      margin-top: 15px;
-      font-size: 1.2rem;
-      text-align: left;
-      color: #333;
-      border-top: 1px solid #ccc;
-      padding-top: 8px;
-    }
-    .new-figure-set {
-      max-width: 1400px;
-      margin: 0 auto;
-      border: 1px solid #ccc;
-      padding: 10px;
-      background: #fafafa;
-    }
-    .new-figure-set .image-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;    
-    }
-    .new-figure-set .subfigure {
-      flex: 1 1 0;               
-      box-sizing: border-box;
-      text-align: center;
-      padding: 0;
-      min-width: 120px;  
-    }
-    .new-figure-set .subfigure img {
-      width: 100%;                
-      height: auto;
-      display: block;
-      border: 1px solid #ddd;       
-    }
-    .new-figure-set figcaption {
-      margin-top: 15px;
-      font-size: 1.2rem;
-      text-align: left;
-      color: #333;
-      border-top: 1px solid #ccc;
-      padding-top: 8px;
-    }
-    .new-figure-set .subfigure.small {
-      flex: 0 0 34%;   
-    }
-    .new-figure-set .subfigure.medium {
-      flex: 0 0 64%;
-    }
-    figure + figure {
-      margin-top: 30px;
-    }
-    .panel {
-      transition: opacity 0.2s ease;
-    }
-    .nav-active {
-      border-bottom: 3px solid #ffc107 !important;
-      color: #ffc107 !important;
-      font-weight: 700 !important;
-    }
-    /* 为research小节增加垂直间距 */
-    .research-section {
-      margin-bottom: 2.5rem;
-    }
-    .research-section:last-child {
-      margin-bottom: 0;
-    }
-    /* 桌面导航栏自定义：flex布局实现按钮组居中，并加粗 */
-    .desktop-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .nav-center {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-    .nav-center button {
-      font-weight: 700 !important;
-      font-size: 1.1rem;
-    }
-    /* 左侧下载按钮样式微调 */
-    .download-btn {
-      font-weight: 600;
-    }
-    /* 右侧面板内教育/论文列表样式微调 */
-    .education-list p, .education-list h4 {
-      margin: 0.2rem 0;
-    }
-    .thesis-item {
-      margin-bottom: 1.8rem;
-    }
-    .thesis-item h3 {
-      margin-bottom: 0.3rem;
-    }
-    /* miscellaneous列表样式 */
-    .misc-list {
-      list-style-type: none;
-      padding-left: 0;
-    }
-    .misc-list li {
-      margin-bottom: 1rem;
-      border-left: 3px solid #ffc107;
-      padding-left: 1rem;
-    }
-
-   /* 论文列表容器：垂直排列，设置间距 */
-.papers-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;  /* 论文卡片之间的空隙 */
-  margin-top: 1rem;
-}
-
-.research-columns {
-  display: flex;
-  gap: 2rem;
-  align-items: flex-start;
-}
-
-.research-columns .research-section {
-  flex: 1;
-  min-width: 0;
-}
-
-.research-columns .research-section.publications {
-  order: 1;
-}
-
-.research-columns .research-section.preprints {
-  order: 2;
-}
-
-.research-columns .research-section h3 {
-  font-size: 1.15rem;
-  margin-bottom: 1rem;
-  font-weight: 600;
-}
-
-/* 单个论文卡片 */
-.paper-item {
-  border: 1px solid #ddd;
-  border-radius: 10px;
-  padding: 0.9rem 1rem 0.9rem;
-  background-color: #fff;
-  transition: box-shadow 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
-  cursor: pointer;
-  position: relative;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* 确保 thesis 等非 research 卡片的 paper-links 使用 flex 布局，与 research 卡片一致 */
-.paper-item .paper-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  margin-top: 0.75rem;
-}
-
-/* 悬停时增强边框与轻微抬升，明确表示可点击 */
-.paper-item:hover {
-  box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.34), 0 8px 18px rgba(0, 0, 0, 0.12);
-  border-color: #f4b400;
-  transform: translateY(-2px);
-}
-
-.paper-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #f4b400;
-  background: #fff8e1;
-  color: #8a6200;
-  padding: 0.32rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.paper-chip:hover {
-  background: #ffe082;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  text-decoration: none;
-}
-
-.paper-abstract-trigger {
-  position: absolute;
-  right: 0.9rem;
-  bottom: 0.8rem;
-  border: 1px solid #f4b400;
-  background: #fff8e1;
-  color: #8a6200;
-  padding: 0.32rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.paper-abstract-trigger:hover {
-  background: #ffe082;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-}
-
-.research-section .paper-item .paper-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  margin-top: 0.75rem;
-}
-
-.research-section .paper-item .paper-links a {
-  border: 1px solid #f4b400;
-  background: #fff8e1;
-  color: #8a6200;
-  padding: 0.32rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.research-section .paper-item .paper-links a:hover {
-  background: #ffe082;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  text-decoration: none;
-}
-
-.research-section .paper-abstract-trigger {
-  position: static;
-  margin-left: auto;
-}
-
-.paper-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(2px);
-  z-index: 1000;
-  display: none;
-}
-
-.paper-overlay.is-visible {
-  display: block;
-}
-
-.paper-item.is-active {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(92vw, 860px);
-  max-height: min(82vh, 760px);
-  overflow-y: auto;
-  z-index: 1001;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
-  border-color: #ffc107;
-  padding: 1.3rem 1.4rem;
-}
-
-.paper-item.is-active .paper-abstract {
-  display: block;
-}
-
-.paper-item.is-active .paper-abstract-trigger,
-.research-section .paper-item.is-active .paper-links a.paper-abstract-trigger {
-  display: none !important;
-}
-
-.paper-return-trigger,
-.research-section .paper-item .paper-links a.paper-return-trigger {
-  display: none;
-  border: 1px solid #999;
-  background: #f0f0f0;
-  color: #555;
-  padding: 0.32rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.paper-return-trigger:hover {
-  background: #ddd;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-}
-
-.paper-item.is-active .paper-return-trigger,
-.research-section .paper-item.is-active .paper-links a.paper-return-trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #555;
-}
-
-.research-section .paper-return-trigger,
-.paper-item .paper-links .paper-return-trigger {
-  margin-left: auto;
-}
-
-/* 论文标题样式 - 更大字号，较轻字体 */
-.paper-title {
-  margin-bottom: 0.5rem;
-  font-size: 1.1rem;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.paper-title a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.paper-title a:hover {
-  text-decoration: underline;
-}
-
-/* 元信息样式 */
-.paper-meta {
-  font-size: 0.9rem;
-  color: #555;
-  margin-bottom: 0.6rem;
-  line-height: 1.4;
-}
-
-/* 摘要区域默认隐藏 */
-.paper-abstract {
-  display: none;
-  margin-top: 0.6rem;
-  padding-top: 0.6rem;
-  border-top: 1px dashed #eee;
-  font-size: 0.95rem;
-  color: #555;
-  line-height: 1.6;
-}
-
-/* MathJax equation styling */
-.MathJax, .mjx-chtml {
-  font-family: Georgia, "Times New Roman", Times, serif;
-  font-size: 1.05rem;
-  line-height: 1.6;
-}
-.MathJax_Display {
-  margin: 1rem 0;
-}
-
-/* 链接区域样式 - 增大字体 */
-.paper-links {
-  margin-top: 0.5rem;
-  font-size: 0.9rem;
-}
-
-.paper-links a {
-  text-decoration: none;
-  color: #8a6200;
-}
-
-.paper-links a + a {
-  margin-left: 0.5rem;
-}
-
-.paper-links a.paper-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #f4b400;
-  background: #fff8e1;
-  color: #8a6200;
-  padding: 0.32rem 0.7rem;
-  border-radius: 999px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.paper-links a.paper-chip:hover {
-  background: #ffe082;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  text-decoration: none;
-}
-
-/* Responsive research columns */
-@media screen and (max-width: 980px) {
-  .research-columns {
-    flex-direction: column;
-  }
-
-  .research-columns .research-section {
-    flex: 1 1 100%;
-    min-width: auto;
-  }
-}
-
-@media screen and (max-width: 680px) {
-  .paper-item {
-    padding: 0.95rem;
-  }
-
-  .paper-title {
-    font-size: 1.2rem;
-  }
-
-  .paper-meta,
-  .paper-links {
-    font-size: 0.94rem;
-  }
-}
-
-.paper-links a:hover {
-  text-decoration: underline;
-}
-
-
-/* 移动端跳转到 Preprints 的链接（桌面端隐藏） */
-.preprints-jump {
-  display: inline-block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #f4b400;
-  text-decoration: none;
-  margin-left: 0.5rem;
-  vertical-align: middle;
-}
-.preprints-jump:hover {
-  text-decoration: underline;
-}
-@media screen and (min-width: 981px) {
-  .preprints-jump {
-    display: none;
-  }
-}
-
-/* 两列研究版面布局 */
-.research-columns {
-  display: flex;
-  gap: 2rem;
-  margin-top: 1.5rem;
-}
-
-.research-column {
-  flex: 1;
-  min-width: 0;
-}
-
-.research-column h3 {
-  font-size: 1.2rem;
-  margin-bottom: 1.2rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 2px solid #ffc107;
-}
-
-/* 两列模式下的论文卡片缩小 */
-.research-column .paper-item {
-  padding: 1rem;
-}
-
-.research-column .paper-title {
-  font-size: 1.2rem;
-  margin-bottom: 0.5rem;
-}
-
-.research-column .paper-meta {
-  font-size: 0.95rem;
-  margin-bottom: 0.5rem;
-}
-
-.research-column .paper-abstract {
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.research-column .paper-links {
-  font-size: 0.95rem;
-  margin-top: 0.5rem;
-}
-
-@media screen and (max-width: 900px) {
-  body {
-    margin: 0;
-  }
-
-  .image-section {
-    position: static;
-    width: 100%;
-    height: auto;
-    padding: 18px 14px 10px;
-    display: block;
-  }
-
-  .image-section > img {
-    width: 160px;
-    max-width: 60%;
-    margin-top: 0;
-  }
-
-  .image-section .w3-margin-top-15-percent {
-    margin-top: 1.2rem !important;
-  }
-
-  .w3-threequarter.w3-padding-large.w3-right {
-    width: 100%;
-    margin-left: 0 !important;
-    float: none;
-    padding: 12px 12px 24px;
-  }
-
-  .content-container {
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  .w3-margin-top-4 {
-    margin-top: 1.25rem !important;
-  }
-
-  .w3-padding-large {
-    padding: 0.8rem !important;
-  }
-
-  .image-row {
-    flex-direction: column;
-  }
-
-  .subfigure,
-  .new-figure-set .subfigure.small,
-  .new-figure-set .subfigure.medium {
-    flex: 0 0 100%;
-    width: 100%;
-  }
-
-  .research-columns {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  figure,
-  .new-figure-set {
-    padding: 8px;
-  }
-
-  figcaption {
-    font-size: 0.95rem;
-    line-height: 1.45;
-  }
-
-  .paper-item {
-    padding: 0.9rem;
-  }
-
-  .paper-item.is-active {
-    width: min(96vw, 860px);
-    max-height: min(88vh, 760px);
-  }
-}
-    
-  </style>
+  <link rel="preload" href="assets/Montserrat.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="assets/home-gallery.css?v=2e05bd2b04">
 </head>
 <body>   
   <section>
     <!-- 移动端导航栏 (左侧下载按钮，右侧汉堡菜单) -->
-    <div class="w3-bar w3-padding-16 w3-border-bottom w3-hide-medium w3-hide-large">
-      <div class="w3-left">
-        <a href="./cv/CV_Zhonggan_20260729.pdf" class="w3-bar-item w3-button w3-amber w3-hover-deep-orange" target="_blank" download="CV_Zhonggan_20260729.pdf" style="padding:8px 12px;">
-          <i data-feather="arrow-down" style="vertical-align: -0.2em;"></i> CV
-        </a>
-      </div>
-      <div class="w3-right">
-        <a href="javascript:void(0)" class="w3-bar-item w3-button" onclick="toggleNavigation()">&#9776;</a>
-      </div>
+    <aside class="image-section" id="profile" aria-label="Profile">
+  <div class="profile-head">
+    <div class="profile-heading">
+      <span class="portrait"><img alt="" draggable="false" src="figures/a.jpg" class="w3-circle w3-border w3-border-sand" style="border-width: 3px !important;"/>
+        <svg class="info-mark" viewBox="0 0 24 24" aria-hidden="true"><g><path d="M12 11v6"/><circle cx="12" cy="7.2" r="1.45" fill="currentColor" stroke="none"/></g><path d="M7 12h10"/></svg>
+      </span>
+      <h1 class="identity"><span lang="zh-Hans">黄忠淦</span><span>Zhonggan Huang</span></h1>
+      <button type="button" id="profile-toggle" aria-label="About me, education and contact details" aria-expanded="false" aria-controls="profile-sections"></button>
     </div>
-    <div id="mobile-nav" class="w3-bar-block w3-hide w3-hide-large w3-hide-medium w3-sticky">
-      <a href="javascript:void(0)" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="showPanel('home'); toggleNavigation();">HOME</a>
-      <a href="javascript:void(0)" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="showPanel('research'); toggleNavigation();">RESEARCH</a>
-      <a href="javascript:void(0)" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="showPanel('thesis'); toggleNavigation();">THESIS</a>
-      <a href="javascript:void(0)" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="showPanel('education'); toggleNavigation();">EDUCATION</a>
-      <!-- 新增 Miscellaneous 移动端按钮 -->
-      <a href="javascript:void(0)" class="w3-bar-item w3-button w3-center w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green" onclick="showPanel('misc'); toggleNavigation();">MISCELLANEOUS</a>
+    <div class="mobile-actions">
+      <a class="mobile-research" href="#research">Research</a>
+      <button id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18 M3 12h18 M3 19h18"/></svg>
+      </button>
     </div>
-
-    <!-- 左侧固定栏 (无EDUCATION区块) -->
-    <section class="image-section w3-quarter w3-fixed w3-padding-small">
-      <img src="figures/a.jpg" class="w3-circle w3-border w3-border-sand" style="border-width: 3px !important;"/>
-
-      <!-- 姓名、职位（头像下方） -->
-      <div class="w3-container w3-margin-top w3-cursive" style="color: #ffffff;">
-        <h1 style="color: #ffffff;">黄忠淦</h1>
-        <h2 style="color: #ffffff;">Zhonggan Huang</h2>
-        <p></p>
-      </div>
-
-      <!-- ABOUT ME -->
-      <div id="about" class="w3-container w3-margin-top-15-percent w3-cursive w3-large">
-        <h2 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;color: #ffffff">ABOUT ME</h2>
-        <p class="w3-margin-top-1"> 
+  </div>
+  <div id="profile-sections">
+<h2 class="profile-label"><button id="about-toggle" type="button" aria-expanded="false" aria-controls="about">About me<svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.2" r="3.85"/><path d="M4.8 20c.1-4.1 3.05-6.3 7.2-6.3s7.1 2.2 7.2 6.3"/></svg></button></h2>
+<div id="about" class="profile-panel" role="region" aria-label="About me" aria-hidden="true" inert><div class="profile-copy"><h2 class="mobile-label">About me</h2><p class="w3-margin-top-1"> 
           <span style="color: #ffffff">I am currently a postdoc in mathematics at Westlake University, working under the supervision of Prof. Zhongwei Shen. I received my PhD in Mathematics from the University of Utah in April 2026, under the supervision of Prof. W. Feldman. I'm interested in analysis with applications in different scientific, geometric and engineering fields, particularly in homogenization theory, free boundary problems and shape optimization problems.</span> 
-        </p>
-      </div>
-
-      <!-- CONTACT DETAILS -->
-      <div id="contact" class="w3-container w3-margin-top-15-percent w3-cursive">
-        <h2 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;color: #ffffff">MY CONTACT DETAILS</h2>
-        <div class="w3-margin-top-2" style="font-weight: 500;">
-          <p><span style="color: #ffffff">地址：西湖大学理论科学研究院，科研中心 309c 室<br>
+        </p></div></div>
+<h2 class="profile-label"><button id="education-toggle" type="button" aria-expanded="false" aria-controls="education">Education<svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m1.5 9 10.5-5 10.5 5L12 14zM5 11v5q7 6 14 0v-5M22.5 9v6"/></svg></button></h2>
+<div id="education" class="profile-panel" role="region" aria-label="Education" aria-hidden="true" inert><div class="profile-copy"><h2 class="mobile-label">Education</h2><ol class="degrees"><li><strong>PhD in Mathematics</strong><span>University of Utah</span><span class="dates">Aug 2021 – Apr 2026</span></li><li><strong>Master of Mathematics</strong><span>Southern University of Science and Technology (SUSTech)</span><span class="dates">Sep 2019 – Jun 2021</span></li><li><strong>Bachelor of Mathematics</strong><span>Southern University of Science and Technology (SUSTech)</span><span class="dates">Sep 2015 – Jun 2019</span></li></ol></div></div>
+<h2 class="profile-label"><button id="contact-toggle" type="button" aria-expanded="false" aria-controls="contact">Contact<svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="4.6" width="18.8" height="14.8" rx="2.6"/><path d="m3.2 6 8.8 7L20.8 6"/></svg></button></h2>
+<div id="contact" class="profile-panel" role="region" aria-label="Contact" aria-hidden="true" inert><div class="profile-copy"><h2 class="mobile-label">Contact</h2><p><span style="color: #ffffff">地址：西湖大学理论科学研究院，科研中心 309c 室<br>
             浙江省杭州市西湖区墩余路600号，邮编：310030</span></p>
-          <p><span style="color: #ffffff">Address: Institute for Theoretical Sciences, Westlake University<br>
+<p><span style="color: #ffffff">Address: Institute for Theoretical Sciences, Westlake University<br>
             Office 309c, Research Center, No. 600 Dunyu Road, Xihu District, Hangzhou 310030, Zhejiang Province, China</span></p>
-          <p><span style="color: #ffffff">邮箱 / E-mail: huangzhonggan@westlake.edu.cn</span></p>
-        </div>
-      </div>
+<p><span style="color: #ffffff">邮箱 / E-mail: <a href="mailto:huangzhonggan@westlake.edu.cn">huangzhonggan@westlake.edu.cn</a></span></p></div></div>
+  </div>
+</aside>
+<div id="mobile-nav" aria-hidden="true" inert><nav class="mobile-nav-items" aria-label="Sections">
+      <a href="javascript:void(0)" class="section-link" onclick="showPanel('home');">Home Gallery</a>
+      <a href="javascript:void(0)" class="section-link" onclick="showPanel('research');">Research</a>
+      <a href="javascript:void(0)" class="section-link" onclick="showPanel('thesis');">Thesis</a>
 
-  
-    </section>
+      <!-- 新增 Miscellaneous 移动端按钮 -->
+      <a href="javascript:void(0)" class="section-link" onclick="showPanel('misc');">Miscellaneous</a>
+    </nav></div>
 
     <!-- 右侧动态面板 -->
-    <section class="w3-threequarter w3-padding-large w3-right" style="margin-left: 23%;">
+    <section class="w3-threequarter w3-padding-large w3-right">
       <!-- 桌面导航栏 -->
       <div class="w3-container w3-padding-large w3-border-bottom w3-hide-small">
         <div class="desktop-nav">
-          <!-- 左侧下载按钮 -->
-          <a href="./cv/CV_Zhonggan_20260729.pdf" class="w3-button w3-amber w3-hover-deep-orange download-btn" target="_blank" download="CV_Zhonggan_20260729.pdf">
-            <i data-feather="arrow-down" style="vertical-align: -0.35em;"></i> DOWNLOAD CV
-          </a>
-          <!-- 中间按钮组 (新增 MISCELLANEOUS) -->
-          <div class="nav-center">
-            <button class="w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green tablink" onclick="showPanel('home')">HOME</button>
+<div class="nav-center">
+            <button class="w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green tablink" onclick="showPanel('home')">Home Gallery</button>
             <button class="w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green tablink" onclick="showPanel('research')">RESEARCH</button>
             <button class="w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green tablink" onclick="showPanel('thesis')">THESIS</button>
-            <button class="w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green tablink" onclick="showPanel('education')">EDUCATION</button>
+
             <button class="w3-button w3-hover-none w3-border-white w3-bottombar w3-hover-border-green w3-hover-text-green tablink" onclick="showPanel('misc')">MISCELLANEOUS</button>
           </div>
           <!-- 右侧透明占位，保持居中 -->
-          <div style="width:140px;"></div>
+          
         </div>
       </div>
 
       <!-- 面板容器 -->
       <div class="content-container w3-margin-top-2">
         <!-- HOME 面板 -->
-        <div id="home-panel" class="panel w3-container w3-margin-top-4 w3-cursive">
-          <h2 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">Recent figures</h2>
-          <figure>
-            <div class="image-row">
-              <div class="subfigure"><img src="figures/truleaf.jpg" alt="Leaf veins of Ampelocera ruizii"></div>
-              <div class="subfigure"><img src="figures/reticulate.jpeg" alt="Reticulate \(\mathbb{Z}^2\)-periodic network (full rank)"></div>
-              <div class="subfigure"><img src="figures/isolatedcircles.png" alt="Non-reticulate \(\mathbb{Z}^2\)-periodic network (zero effective tensor)"></div>
-              <div class="subfigure"><img src="figures/lines.png" alt="Non-reticulate \(\mathbb{Z}^2\)-periodic network (rank 1 effective tensor)"></div>
-              <div class="subfigure"><img src="figures/maximal.png" alt="Maximal conductance \(\mathbb{Z}^2\)-periodic network (full rank)"></div>
+        <div id="home-panel" class="panel w3-container w3-margin-top-4">
+  <section id="gallery" aria-label="Home Gallery" aria-roledescription="carousel">
+    <div class="gallery-controls">
+      <div class="topic-select" role="group" aria-label="Choose a topic">
+        <button aria-pressed="true" aria-controls="gallery-skill">slop2steps</button>
+        <button aria-pressed="false" aria-controls="gallery-leaf">Leaf venation patterns</button>
+        <button aria-pressed="false" aria-controls="gallery-interface">Interface motions</button>
+      </div>
+    </div>
+    <div class="gallery-view">
+      <div class="gallery-topic featured" id="gallery-skill" role="group" aria-roledescription="slide" aria-label="1 of 3, slop2steps">
+        <div class="cover">
+          <button type="button" id="proof-art" data-card="pdf" data-saved="false"
+                  aria-label="Reveal Step 23, Sobolev Embedding Theorem" aria-describedby="proof-hint">
+            <svg aria-hidden="true" class="manuscript" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 620" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="paper" x1="0" y1="0" x2=".92" y2="1"><stop stop-color="#f9fafb"/><stop offset=".37" stop-color="#fff"/><stop offset=".78" stop-color="#fdfdfd"/><stop offset="1" stop-color="#eceff2"/></linearGradient><linearGradient id="glass" x1="0" y1="0" x2=".92" y2="1"><stop stop-color="#dadee3"/><stop offset=".37" stop-color="#f5f7f8"/><stop offset=".78" stop-color="#eef1f3"/><stop offset="1" stop-color="#d1d5dd"/></linearGradient><linearGradient id="middle" x1="0" y1="0" x2=".92" y2="1"><stop stop-color="#dfe2e6"/><stop offset=".37" stop-color="#fff"/><stop offset=".78" stop-color="#f1f3f5"/><stop offset="1" stop-color="#f1f4f7"/></linearGradient><linearGradient id="amber" x1="0" y1="0" x2=".92" y2="1"><stop stop-color="#efac0c"/><stop offset=".37" stop-color="#ffcb18"/><stop offset=".78" stop-color="#ffda3a"/><stop offset="1" stop-color="#fff2a3"/></linearGradient><linearGradient id="edge" x1="0" y1="0" x2=".92" y2="1"><stop stop-color="#e6e9ef"/><stop offset=".37" stop-color="#fff"/><stop offset=".78" stop-color="#858d96"/><stop offset="1" stop-color="#f8f8fc"/></linearGradient><linearGradient id="gilding" x1="0" y1="0" x2=".92" y2="1"><stop stop-color="#ffb201"/><stop offset=".37" stop-color="#fff4a9"/><stop offset=".78" stop-color="#f2a500"/><stop offset="1" stop-color="#ffc300"/></linearGradient><filter id="cast" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="16"/></filter><filter id="soft" x="-50%" width="200%" y="-100%" height="300%"><feGaussianBlur stdDeviation="7"/></filter><linearGradient id="light" x1=".05" y1=".06" x2=".93" y2=".44"><stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white" stop-opacity=".14"/><stop offset=".51" stop-color="white" stop-opacity=".65"/><stop offset=".79" stop-color="white" stop-opacity=".05"/><stop offset="1" stop-color="white" stop-opacity=".39"/></linearGradient><clipPath id="trim"><rect width="420" height="332" rx="5"/></clipPath></defs><g class="cast-shadow"><path d="M38 496L321 351 584 465 418 604Z" fill="#202125" opacity=".15" filter="url(#cast)"/><path d="M63 486L286 439 524 505 403 583Z" fill="#525865" opacity=".14" filter="url(#cast)"/></g><g class="flight sheet-0"><g class="layer low-sheet"><g transform="translate(0 5)"><g transform="matrix(0.82 0.289 -0.53 0.532 237 277)"><rect width="420" height="332" rx="7" fill="url(#edge)" stroke="#8d9298" stroke-width=".72"/></g></g><g transform="matrix(0.82 0.289 -0.53 0.532 237 277)"><rect width="420" height="332" rx="7" fill="url(#glass)" opacity="0.94"/><g fill="#34383e" opacity="0.93"><text x="33" y="42" font-size="18" font-weight="bold">3.   Subcritical convergence</text><path d="M34 53h351" stroke="#626971" stroke-width=".85"/><text x="95" y="133" font-size="19" font-style="italic">uₖ → u    strongly in L²(Ω)</text><text x="24" y="204" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">Restriction to Ω preserves strong convergence. The limit is determined uniquely by</text><text x="24" y="215.8" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">the weak H¹ limit. Interpolation now gives convergence at every subcritical exponent.</text><text x="211" y="259" font-size="19.5" font-style="italic" text-anchor="middle">∫<tspan dy="3" font-size="9.5">Ω</tspan><tspan dy="-3">&#8203;</tspan> |uₖ − u|² dx → 0,     k → ∞</text><path d="M34 283h351" stroke="#626971" stroke-width=".85"/><text x="34" y="301" font-size="11" >§ 2.3      Sobolev spaces and compact embeddings</text><text x="370" y="301" font-size="11" >20</text></g><g clip-path="url(#trim)"><path d="M-50 -120 H420 L506 373H100Z" transform="translate(14 -64)" opacity=".18" fill="#626773" filter="url(#cast)"/></g><rect width="420" height="332" rx="7" fill="url(#light)"/><rect width="420" height="332" rx="7" fill="none" stroke="url(#edge)" stroke-width="1.5"/><path d="M2 2v322q0 6 7 6h404" fill="none" stroke="#fff" stroke-width="2.2" opacity=".95"/></g></g></g><g class="flight sheet-1"><g class="layer mid-sheet"><g transform="translate(0 5)"><g transform="matrix(0.825 0.29 -0.53 0.538 240 205)"><rect width="420" height="332" rx="7" fill="url(#edge)" stroke="#8d9298" stroke-width=".72"/></g></g><g transform="matrix(0.825 0.29 -0.53 0.538 240 205)"><rect width="420" height="332" rx="7" fill="url(#middle)" opacity="0.94"/><g fill="#34383e" opacity="0.94"><text x="33" y="42" font-size="18" font-weight="bold">2.   Uniform translation estimates</text><path d="M34 53h351" stroke="#626971" stroke-width=".85"/><text x="95" y="133" font-size="19" font-style="italic">τₕvₖ(x) = vₖ(x + h)</text><text x="24" y="204" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">The estimate holds first for smooth compactly supported functions and then by density</text><text x="24" y="215.8" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">for every vₖ ∈ H¹(ℝⁿ). Taking the supremum in k yields uniform translation continuity.</text><text x="211" y="259" font-size="19.5" font-style="italic" text-anchor="middle">supₖ ‖τₕvₖ − vₖ‖₂ ≤ M |h|</text><path d="M34 283h351" stroke="#626971" stroke-width=".85"/><text x="34" y="301" font-size="11" >§ 2.3      Sobolev spaces and compact embeddings</text><text x="370" y="301" font-size="11" >19</text></g><g clip-path="url(#trim)"><path d="M-50 -120 H420 L506 373H100Z" transform="translate(14 -64)" opacity=".18" fill="#626773" filter="url(#cast)"/></g><rect width="420" height="332" rx="7" fill="url(#light)"/><rect width="420" height="332" rx="7" fill="none" stroke="url(#edge)" stroke-width="1.5"/><path d="M2 2v322q0 6 7 6h404" fill="none" stroke="#fff" stroke-width="2.2" opacity=".95"/></g></g></g><g class="flight sheet-2"><g class="layer mid-sheet amber-sheet"><g transform="translate(0 5)"><g transform="matrix(0.83 0.293 -0.537 0.538 243 136)"><rect width="420" height="332" rx="7" fill="url(#gilding)" stroke="#dca02b" stroke-width=".72"/></g></g><g transform="matrix(0.83 0.293 -0.537 0.538 243 136)"><rect width="420" height="332" rx="7" fill="url(#amber)" opacity="0.94"/><g fill="#352100" opacity="0.94"><text x="33" y="42" font-size="18" font-weight="bold">1.   Extension to the whole space</text><path d="M34 53h351" stroke="#626971" stroke-width=".85"/><text x="95" y="133" font-size="19" font-style="italic">E  ∶  H¹(Ω) → H¹(ℝⁿ)</text><text x="24" y="204" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">Choose a cutoff equal to one on Ω̄. The extension is bounded and its support lies in a</text><text x="24" y="215.8" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">fixed ball. The product rule gives the following estimate uniformly in the index k.</text><text x="211" y="259" font-size="19.5" font-style="italic" text-anchor="middle">∫<tspan dy="3" font-size="9.5">ℝⁿ</tspan><tspan dy="-3">&#8203;</tspan> ( |∇vₖ|² + |vₖ|² ) dx ≤ M²</text><path d="M34 283h351" stroke="#626971" stroke-width=".85"/><text x="34" y="301" font-size="11" >§ 2.3      Sobolev spaces and compact embeddings</text><text x="370" y="301" font-size="11" >18</text></g><g clip-path="url(#trim)"><path d="M-50 -120 H420 L506 373H100Z" transform="translate(14 -64)" opacity=".2" fill="#996700" filter="url(#cast)"/></g><rect width="420" height="332" rx="7" fill="url(#light)"/><rect width="420" height="332" rx="7" fill="none" stroke="url(#gilding)" stroke-width="1.5"/><path d="M2 2v322q0 6 7 6h404" fill="none" stroke="#fff" stroke-width="2.2" opacity=".95"/></g></g></g><g class="flight sheet-3"><g class="layer top-sheet"><g transform="translate(0 1.9)"><g transform="matrix(0.843 0.292 -0.548 0.553 246 41)"><rect width="420" height="332" rx="2" fill="url(#edge)" stroke="#8d9298" stroke-width=".72"/></g></g><g transform="matrix(0.843 0.292 -0.548 0.553 246 41)"><rect width="420" height="332" rx="2" fill="url(#paper)" opacity="1"/><g fill="#19191e" opacity="0.97"><text x="24" y="22" font-size="14.7" font-weight="bold">2.3   Compact embeddings of Sobolev spaces</text><text x="384" y="22" font-size="11" >17</text><path d="M24 29h372" stroke="#30343a" stroke-width=".75"/><text x="24" y="44" font-size="11.7" font-weight="bold">Theorem 2.7   (Rellich–Kondrachov).</text><text x="211" y="44" font-size="10.2" font-style="italic">Let Ω ⊂ ℝⁿ be a bounded Lipschitz domain,</text><text x="24" y="56" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">n ≥ 3. If (uₖ) is bounded in H¹(Ω), then there is a subsequence converging strongly in</text><text x="24" y="67.8" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">Lᵠ(Ω) for every 1 ≤ q &lt; 2⁎ = 2n/(n − 2). The embedding at the critical exponent is</text><text x="24" y="79.6" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">continuous. More precisely, the Sobolev inequality and the extension theorem give</text><text x="201" y="101" font-size="13.8" text-anchor="middle" font-style="italic">( ∫<tspan dy="3" font-size="9.5">Ω</tspan><tspan dy="-3">&#8203;</tspan> |u|<tspan dy="-5" font-size="9.5">2*</tspan><tspan dy="5">&#8203;</tspan> dx )<tspan dy="-5" font-size="9.5">2/2*</tspan><tspan dy="5">&#8203;</tspan>  ≤  C(n, Ω) ∫<tspan dy="3" font-size="9.5">Ω</tspan><tspan dy="-3">&#8203;</tspan> ( |∇u|² + |u|² ) dx.</text><text x="396" y="101" font-size="10" text-anchor="end">(2.14)</text><text x="24" y="118" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">Proof.  Fix a ball B containing Ω̄. Composing a bounded extension operator with a smooth</text><text x="24" y="129.8" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">cutoff supported in B, set vₖ = Euₖ. Then vₖ = uₖ on Ω and supₖ ‖vₖ‖<tspan dy="3" font-size="9.5">H¹(ℝⁿ)</tspan><tspan dy="-3">&#8203;</tspan> ≤ M &lt; ∞.</text><text x="24" y="141.6" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">For h ∈ ℝⁿ define τₕv(x) = v(x + h). By approximation and the fundamental theorem</text><text x="24" y="153.4" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">of calculus along the line segment from x to x + h, Minkowski’s inequality yields</text><text x="201" y="174" font-size="13.8" text-anchor="middle" font-style="italic">‖τₕvₖ − vₖ‖₂  ≤  ∫₀¹ ‖h · ∇vₖ(· + th)‖₂ dt  ≤  M |h|.</text><text x="396" y="174" font-size="10" text-anchor="end">(2.15)</text><text x="24" y="191" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">The supports are uniformly bounded. The Fréchet–Kolmogorov criterion therefore</text><text x="24" y="202.8" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">gives relative compactness of {vₖ} in L²(ℝⁿ). Passing to a weakly convergent subsequence</text><text x="24" y="214.6" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">in H¹(Ω), we identify the strong limit on Ω with its weak limit u. Consequently,</text><path d="M22 218l84 -.6v12l-84 .5Z" fill="#ffc107" opacity=".88"/><text x="24" y="227" font-size="10.7" font-weight="bold">By compactness,</text><text x="107" y="227" font-size="10.5" >there exists a subsequence, still denoted by (uₖ), such that</text><text x="201" y="246" font-size="13.8" text-anchor="middle" font-style="italic">uₖ ⇀ u   in H¹(Ω),       uₖ → u   in L²(Ω),       uₖ(x) → u(x)   a.e.</text><text x="396" y="246" font-size="10" text-anchor="end">(2.16)</text><text x="24" y="262" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">For 2 &lt; q &lt; 2⁎, choose θ ∈ (0, 1) with 1/q = θ/2 + (1 − θ)/2⁎. Interpolating between</text><text x="24" y="273.8" font-size="10.35" textLength="371" lengthAdjust="spacingAndGlyphs">the two endpoints and applying (2.14) to uₖ − u, we obtain the subcritical convergence</text><text x="201" y="293" font-size="13.8" text-anchor="middle" font-style="italic">‖uₖ − u‖<tspan dy="3" font-size="9.5">q</tspan><tspan dy="-3">&#8203;</tspan>  ≤  (‖uₖ − u‖₂)<tspan dy="-5" font-size="9.5">θ</tspan><tspan dy="5">&#8203;</tspan> (‖uₖ − u‖<tspan dy="3" font-size="9.5">2*</tspan><tspan dy="-3">&#8203;</tspan>)<tspan dy="-5" font-size="9.5">1 − θ</tspan><tspan dy="5">&#8203;</tspan>  →  0.</text><text x="396" y="293" font-size="10" text-anchor="end">(2.17)</text><text x="24" y="312" font-size="10.4" >For 1 ≤ q &lt; 2 the conclusion follows from Hölder’s inequality since |Ω| &lt; ∞.</text><text x="385" y="312" font-size="12" >□</text></g><g clip-path="url(#trim)"></g><rect width="420" height="332" rx="2" fill="none" stroke="url(#edge)" stroke-width="1.5"/><path d="M2 2v322q0 6 7 6h404" fill="none" stroke="#fff" stroke-width="1" opacity=".95"/></g></g></g><g transform="translate(330 308)"><g class="piece" fill="#d79100" style="--dx:315px;--dy:0px;--turn:85.05000000000001deg;--lag:60ms"><text x="-9" y="7" font-size="22" font-style="italic">Ω</text></g><g class="piece" fill="#292b34" style="--dx:-271px;--dy:249px;--turn:-73.17deg;--lag:73ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#f5af00" style="--dx:37px;--dy:-419px;--turn:9.99deg;--lag:86ms"><text x="-9" y="7" font-size="24" font-style="italic">∂</text></g><g class="piece" fill="#737684" style="--dx:207px;--dy:270px;--turn:55.89deg;--lag:99ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#d79100" style="--dx:-387px;--dy:-68px;--turn:-104.49000000000001deg;--lag:112ms"><text x="-9" y="7" font-size="26" font-style="italic">∫</text></g><g class="piece" fill="#292b34" style="--dx:376px;--dy:-239px;--turn:101.52000000000001deg;--lag:125ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#f5af00" style="--dx:-95px;--dy:352px;--turn:-25.650000000000002deg;--lag:68ms"><text x="-9" y="7" font-size="28" font-style="italic">H¹</text></g><g class="piece" fill="#737684" style="--dx:-193px;--dy:-371px;--turn:-52.11000000000001deg;--lag:81ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#d79100" style="--dx:317px;--dy:116px;--turn:85.59deg;--lag:94ms"><text x="-9" y="7" font-size="22" font-style="italic">uₖ</text></g><g class="piece" fill="#292b34" style="--dx:-360px;--dy:149px;--turn:-97.2deg;--lag:107ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#f5af00" style="--dx:188px;--dy:-401px;--turn:50.760000000000005deg;--lag:120ms"><text x="-9" y="7" font-size="24" font-style="italic">θ</text></g><g class="piece" fill="#737684" style="--dx:108px;--dy:345px;--turn:29.160000000000004deg;--lag:63ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#d79100" style="--dx:-359px;--dy:-208px;--turn:-96.93deg;--lag:76ms"><text x="-9" y="7" font-size="26" font-style="italic">∇</text></g><g class="piece" fill="#292b34" style="--dx:326px;--dy:-72px;--turn:88.02000000000001deg;--lag:89ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#f5af00" style="--dx:-223px;--dy:317px;--turn:-60.21deg;--lag:102ms"><text x="-9" y="7" font-size="28" font-style="italic">L²</text></g><g class="piece" fill="#737684" style="--dx:-57px;--dy:-436px;--turn:-15.39deg;--lag:115ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#d79100" style="--dx:275px;--dy:231px;--turn:74.25deg;--lag:128ms"><text x="-9" y="7" font-size="22" font-style="italic">⇀</text></g><g class="piece" fill="#292b34" style="--dx:-412px;--dy:17px;--turn:-111.24000000000001deg;--lag:71ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#f5af00" style="--dx:235px;--dy:-233px;--turn:63.45deg;--lag:84ms"><text x="-9" y="7" font-size="24" font-style="italic">Ω</text></g><g class="piece" fill="#737684" style="--dx:-18px;--dy:384px;--turn:-4.86deg;--lag:97ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#d79100" style="--dx:-280px;--dy:-336px;--turn:-75.60000000000001deg;--lag:110ms"><text x="-9" y="7" font-size="26" font-style="italic">∫</text></g><g class="piece" fill="#292b34" style="--dx:353px;--dy:47px;--turn:95.31deg;--lag:123ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#f5af00" style="--dx:-336px;--dy:234px;--turn:-90.72deg;--lag:66ms"><text x="-9" y="7" font-size="28" font-style="italic">ε</text></g><g class="piece" fill="#737684" style="--dx:72px;--dy:-320px;--turn:19.44deg;--lag:79ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#d79100" style="--dx:189px;--dy:331px;--turn:51.03deg;--lag:92ms"><text x="-9" y="7" font-size="22" font-style="italic">∇</text></g><g class="piece" fill="#292b34" style="--dx:-413px;--dy:-132px;--turn:-111.51deg;--lag:105ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g><g class="piece" fill="#f5af00" style="--dx:320px;--dy:-148px;--turn:86.4deg;--lag:118ms"><text x="-9" y="7" font-size="24" font-style="italic">∫</text></g><g class="piece" fill="#737684" style="--dx:-157px;--dy:375px;--turn:-42.39deg;--lag:61ms"><path d="M-8 -3L9 -4 6 3-7 4Z"/></g></g></svg>
+            <span class="art-caption pdf-caption">PDF Math is <b>OVERWHELMING!</b></span>
+            <svg class="comic" viewBox="0 0 540 340" aria-hidden="true" focusable="false">
+              <defs>
+                <pattern id="comic-ink" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.5" fill="#bf400a"/>
+                  <circle cx="6" cy="6" r="1.5" fill="#bf400a"/>
+                </pattern>
+                <path id="comic-star" d="M72 149 19 104 123 118 74 48 182 94 174 36 245 82 300 12 316 81 440 25 404 101 506 78 467 137 535 152 451 191 515 254 400 229 407 302 326 250 284 324 240 253 130 307 149 248 34 268 91 205 8 192Z"/>
+              </defs>
+              <g class="comic-drawing">
+              <g stroke="#141213" stroke-linejoin="round">
+                <use href="#comic-star" transform="translate(1 8)" fill="#141213" stroke-width="6"/>
+                <use href="#comic-star" fill="#ffac03" stroke-width="5.5"/>
+                <use href="#comic-star" fill="url(#comic-ink)" stroke="none"/>
+                <path d="M121 140 80 123 160 131 126 89 199 116 193 72 251 107 289 55 299 111 391 64 362 123 461 107 423 152 485 160 403 184 463 222 358 205 377 259 318 220 284 280 253 221 169 272 194 216 95 238 134 197 59 181Z" fill="#ffe455" stroke="none"/>
+                <g fill="#ffbe05" stroke-width="3.6">
+                  <path d="m69 88-45-32 25-3-29-31 51 27-24 5Z"/>
+                  <path d="m469 64 25-41 2 21 31-15-34 35-1-16Z"/>
+                  <path d="m74 281-27 37-1-22-25 8 31-25-1 17Z"/>
+                  <path d="m452 251 49 31-24 2 29 33-53-31 23-3Z"/>
+                </g>
+              </g>
+              <g transform="translate(27 0) skewX(-9)" text-anchor="middle" stroke-linejoin="round" paint-order="stroke fill" stroke="#121212">
+                <text x="272" y="216" textLength="387" lengthAdjust="spacingAndGlyphs" fill="#121212" stroke-width="14">BOOM!</text>
+                <text x="270" y="209" textLength="387" lengthAdjust="spacingAndGlyphs" fill="white" stroke-width="11">BOOM!</text>
+              </g>
+              </g>
+            </svg>
+            <span class="step-pair" id="step-23">
+              <span class="step-sheet">
+                <span class="step-number">Step 23</span>
+                <strong>Sobolev Embedding Theorem</strong>
+                <span class="step-equation" aria-hidden="true">
+                  <span>H¹(Ω)</span>
+                  <span class="embedding">compact<svg viewBox="0 0 84 20"><path d="M8 2a5 5 0 1 0 0 10h72m-7-7 7 7-7 7"/></svg></span>
+                  <span>L²(Ω)</span>
+                </span>
+                <span class="step-meaning">On a bounded Lipschitz domain <i>Ω</i>, every sequence bounded in <i>H¹(Ω)</i> has a subsequence that converges strongly in <i>L²(Ω)</i>.</span>
+              </span>
+              <span class="art-caption">Easy Step-by-step Reading Experience</span>
+            </span>
+            <span class="question-pair" aria-hidden="true">
+              <span class="step-sheet">
+                <span class="step-number">Step 23</span>
+                <strong>Sobolev Embedding Theorem</strong>
+                <span class="step-meaning">On a bounded Lipschitz domain <i>Ω</i>, every sequence bounded in <i>H¹(Ω)</i> has <mark class="passage">a subsequence</mark> that converges strongly in <i>L²(Ω)</i>.</span>
+                <span class="question-box">
+                  <svg class="question-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-6 4v-4a3 3 0 0 1-2-3V7a3 3 0 0 1 3-3Z"/>
+                    <path d="M9.7 9a2.4 2.4 0 1 1 3.9 1.75c-1.2.8-1.6 1-1.6 1.85M12 15h.01"/>
+                  </svg>
+                  <span class="typed-question">Why not the whole sequence?</span>
+                  <span class="save-status">Saved!
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m2.5 8.4 3.4 3.4 7.6-7.6"/></svg>
+                  </span>
+                </span>
+              </span>
+              <span class="art-caption">Automatic remark of discussions</span>
+            </span>
+          </button>
+          <span hidden id="proof-hint">Select the PDF stack to see Step 23. Select Step 23 to see a question about the highlighted text.</span>
+          <span hidden id="question-description">A reader selects “a subsequence” and asks “Why not the whole sequence?” The discussion is saved as a remark.</span>
+          <div class="intro">
+            <h1>slop<span>2</span>steps</h1>
+            <p>Linearize your reading experience</p>
+            <div class="actions">
+              <a class="go" href="https://github.com/zhongganpage/slop2steps" aria-label="try this skill on GitHub" target="_blank" rel="noopener noreferrer">try this skill <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
             </div>
-            <figcaption>
-              <strong>Left:</strong> a picture of higher-order veins in a tropical forest tree, <em>Ampelocera ruizii</em>. 
-              The picture is reproduced from (Sack & Scoffoni, 2013), with permission from Wiley; 
-              <strong>Middle left:</strong> a reticulate \(\mathbb{Z}^2\)-periodic network that has full rank effective tensor; 
-              <strong>Middle:</strong> a non-reticulate \(\mathbb{Z}^2\)-periodic network that has zero effective tensor; 
-              <strong>Middle Right:</strong> a non-reticulate \(\mathbb{Z}^2\)-periodic network. It maximizes the effective conductance but the rank is 1.
-              <strong>Right:</strong> a \(\mathbb{Z}^2\)-periodic network that maximizes the effective conductance and has full rank. It is also an irreducible periodic stationary network.
-            </figcaption>
-          </figure>
-
-          <figure class="new-figure-set">
-            <div class="image-row">
-              <div class="subfigure small"><img src="figures/graphequ.png" alt="A graphical illustration of the PDE"></div>
-              <div class="subfigure medium"><img src="figures/figforgraph.png" alt="midll"></div>
-            </div>
-            <figcaption>
-              <strong>Left:</strong> A graphical illustration of the PDE to be homogenized; 
-              <strong>Middle:</strong> The small scale is \(\varepsilon=1/2^5\). The initial data is \(2x_1\) and the Dirichlet boundary condition is \(2x_1+2\tan^{-1}(t)\); 
-              <strong>Right:</strong> The graphs of the restriction of \(u^\varepsilon\) to the boundary \(\{x_1=0\,\}\) at integer times from 1 to 9. The colors represent the value of \(\partial_1 u\). One can observe that 
-              there are already hysteretic pinning phenomenon for positive \(\varepsilon\). I want to thank 许钊箐 (Zhaoqing Xu) for the help in generating the two figures on the right.
-            </figcaption>
-          </figure>
-
+          </div>
         </div>
+      </div>
+      <div class="gallery-topic recent" id="gallery-leaf" role="group" aria-roledescription="slide" aria-label="2 of 3, Leaf venation patterns" aria-hidden="true" inert>
+        <h2 class="w3-border-bottom w3-border-amber">Leaf venation patterns</h2>
+        <div class="image-row"><figure class="picture">
+    <button type="button" class="picture-toggle" aria-expanded="false" aria-controls="caption-veins" aria-labelledby="title-veins">
+      <img draggable="false" src="figures/truleaf.jpg" alt="Leaf veins of Ampelocera ruizii">
+      <span class="picture-label"><span id="title-veins"><em>Ampelocera ruizii</em></span><span class="picture-mark" aria-hidden="true"></span></span>
+    </button>
+    <figcaption id="caption-veins" hidden>Fine veins branch and rejoin to form loops in the leaf of this tropical tree.<small>Sack &amp; Scoffoni (2013). Reproduced with permission from Wiley.</small></figcaption>
+  </figure>
+<figure class="picture">
+    <button type="button" class="picture-toggle" aria-expanded="false" aria-controls="caption-reticulate" aria-labelledby="title-reticulate">
+      <img draggable="false" src="figures/reticulate.jpeg" alt="Reticulate ℤ²-periodic network (full rank)">
+      <span class="picture-label"><span id="title-reticulate">Reticulate network</span><span class="picture-mark" aria-hidden="true"></span></span>
+    </button>
+    <figcaption id="caption-reticulate" hidden>The branches meet to form a connected ℤ²-periodic network. Its effective tensor has full rank, so it conducts in both independent directions.</figcaption>
+  </figure>
+<figure class="picture">
+    <button type="button" class="picture-toggle" aria-expanded="false" aria-controls="caption-circles" aria-labelledby="title-circles">
+      <img draggable="false" src="figures/isolatedcircles.png" alt="Non-reticulate ℤ²-periodic network (zero effective tensor)">
+      <span class="picture-label"><span id="title-circles">Isolated circles</span><span class="picture-mark" aria-hidden="true"></span></span>
+    </button>
+    <figcaption id="caption-circles" hidden>Each loop is isolated from its neighbors. No path crosses the periodic array, so the effective tensor is zero.</figcaption>
+  </figure>
+<figure class="picture">
+    <button type="button" class="picture-toggle" aria-expanded="false" aria-controls="caption-lines" aria-labelledby="title-lines">
+      <img draggable="false" src="figures/lines.png" alt="Non-reticulate ℤ²-periodic network (rank 1 effective tensor)">
+      <span class="picture-label"><span id="title-lines">Parallel lines</span><span class="picture-mark" aria-hidden="true"></span></span>
+    </button>
+    <figcaption id="caption-lines" hidden>These parallel lines maximize effective conductance. They conduct only along the lines, so the effective tensor has rank one.</figcaption>
+  </figure>
+<figure class="picture">
+    <button type="button" class="picture-toggle" aria-expanded="false" aria-controls="caption-stationary" aria-labelledby="title-stationary">
+      <img draggable="false" src="figures/maximal.png" alt="Maximal conductance ℤ²-periodic network (full rank)">
+      <span class="picture-label"><span id="title-stationary">Stationary network</span><span class="picture-mark" aria-hidden="true"></span></span>
+    </button>
+    <figcaption id="caption-stationary" hidden>This irreducible ℤ²-periodic stationary network maximizes effective conductance and has a full-rank effective tensor.</figcaption>
+  </figure></div>
+      </div>
+      <div class="gallery-topic recent" id="gallery-interface" role="group" aria-roledescription="slide" aria-label="3 of 3, Interface motions" aria-hidden="true" inert>
+        <h2 class="w3-border-bottom w3-border-amber">Interface motions</h2>
+        <div class="image-row"><figure class="picture">
+    <button type="button" class="picture-toggle" aria-expanded="false" aria-controls="caption-pde" aria-labelledby="title-pde">
+      <img class="schematic" draggable="false" src="figures/graphequ.png" alt="A graphical illustration of the PDE">
+      <span class="picture-label"><span id="title-pde">The boundary problem</span><span class="picture-mark" aria-hidden="true"></span></span>
+    </button>
+    <figcaption id="caption-pde" hidden>The solution satisfies the heat equation in the interior. At <math class="paper-math" display="inline" aria-label="{x₁ = 0}"><mo>{</mo><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mspace width="0.16em"/><mo>}</mo></math>, the boundary flux oscillates as the solution varies on the scale <math class="paper-math" display="inline" aria-label="ε"><mi>ε</mi></math>. The goal is to find the effective boundary condition.</figcaption>
+  </figure>
+<figure class="picture">
+    <button type="button" class="picture-toggle" aria-expanded="false" aria-controls="caption-surface" aria-labelledby="title-surface">
+      <svg class="motion-plot" role="img" viewBox="-35 -12 578 578" aria-label="Surface of the solution near equilibrium">
+<defs><image id="motion-source" width="1164" height="554" href="figures/figforgraph.png"/></defs>
+<use href="#motion-source"/></svg>
+      <span class="picture-label"><span id="title-surface">Near equilibrium</span><span class="picture-mark" aria-hidden="true"></span></span>
+    </button>
+    <figcaption id="caption-surface" hidden>The surface shows the solution at scale <math class="paper-math" display="inline" aria-label="ε = 1/2⁵"><mi>ε</mi><mo>=</mo><mn>1</mn><mo>/</mo><msup><mn>2</mn><mn>5</mn></msup></math>. The initial data are <math class="paper-math" display="inline" aria-label="2x₁"><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub></math>, and the Dirichlet boundary data are <math class="paper-math" display="inline" aria-label="2x₁ + 2 tan⁻¹(t)"><mn>2</mn><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mn>2</mn><mspace width="0.16em"/><msup><mi>tan</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo>(</mo><mi>t</mi><mo>)</mo></math>.<small>Plot created with help from 许钊箐 (Zhaoqing Xu).</small></figcaption>
+  </figure>
+<figure class="picture">
+    <button type="button" class="picture-toggle" aria-expanded="false" aria-controls="caption-profiles" aria-labelledby="title-profiles">
+      <svg class="motion-plot" role="img" viewBox="602 -12 578 578" aria-label="Boundary profiles at times 1 through 9, with derivative color scale">
+<use href="#motion-source"/></svg>
+      <span class="picture-label"><span id="title-profiles">Boundary profiles</span><span class="picture-mark" aria-hidden="true"></span></span>
+    </button>
+    <figcaption id="caption-profiles" hidden>Each curve shows <math class="paper-math" display="inline" aria-label="u^ε"><msup><mi>u</mi><mi>ε</mi></msup></math> on <math class="paper-math" display="inline" aria-label="{x₁ = 0}"><mo>{</mo><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>0</mn><mspace width="0.16em"/><mo>}</mo></math> at an integer time from 1 to 9. Color indicates <math class="paper-math" display="inline" aria-label="∂₁u"><msub><mo>∂</mo><mn>1</mn></msub><mi>u</mi></math>. Hysteretic pinning is already visible at positive <math class="paper-math" display="inline" aria-label="ε"><mi>ε</mi></math>.<small>Plot created with help from 许钊箐 (Zhaoqing Xu).</small></figcaption>
+  </figure></div>
+      </div>
+    </div>
+    <p class="visually-hidden" aria-live="polite" id="gallery-message"></p>
+  </section>
+  <dialog id="picture-viewer" aria-labelledby="viewer-title" aria-describedby="viewer-copy">
+    <div class="viewer-panel">
+      <button type="button" id="viewer-image" aria-label="Return to the gallery"></button>
+      <div class="viewer-notes">
+        <div class="viewer-heading">
+          <h3 id="viewer-title"></h3>
+          <button type="button" id="viewer-close" aria-label="Close enlarged picture" autofocus>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+          </button>
+        </div>
+        <div id="viewer-copy"></div>
+      </div>
+    </div>
+  </dialog>
+</div>
+
 
         <!-- RESEARCH 面板：论文卡片样式 -->
         <div id="research-panel" class="panel w3-container w3-margin-top-4 w3-cursive" style="display:none;">
           <h2 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">RESEARCH</h2>
+<div class="research-jumps" role="group" aria-label="Jump to a research section"><button type="button" aria-controls="preprints-target" onclick="document.getElementById('preprints-target').scrollIntoView({block:'start'})">Preprints<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></button><button type="button" aria-controls="ai-repositories-target" onclick="document.getElementById('ai-repositories-target').scrollIntoView({block:'start'})">AI-repositories<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5"/></svg></button></div>
           <!-- 两列布局 -->
           <div class="research-columns w3-margin-top-2">
             <!-- 左列：PUBLICATIONS 区块 -->
             <div class="research-section publications">
-              <h3 class="w3-border-amber">PUBLICATIONS <a href="javascript:void(0)" onclick="document.getElementById('preprints-target').scrollIntoView({behavior:'smooth'});return false;" class="preprints-jump">Preprints »</a> <a href="javascript:void(0)" onclick="document.getElementById('ai-repositories-target').scrollIntoView({behavior:'smooth'});return false;" class="preprints-jump">AI-repositories »</a></h3>
+              <h3 class="w3-border-amber">PUBLICATIONS</h3>
               <div class="papers-list">
                 <!-- 论文 1 -->
                 <div class="paper-item">
@@ -789,7 +266,7 @@
                     <br><strong>Keywords:</strong> Homogenization, Wiener bounds, effective conductivity, varifolds, leaf venation patterns
                   </div>
                   <div class="paper-links">
-                    <a href="https://doi.org/10.1137/25M1799131" target="_blank">DOI</a> | <a href="https://arxiv.org/abs/2508.08208" target="_blank">arXiv</a>
+                    <a class="paper-chip" href="https://doi.org/10.1137/25M1799131" target="_blank">DOI</a> <a class="paper-chip" href="https://arxiv.org/abs/2508.08208" target="_blank">arXiv</a>
                   </div>
                 </div>
 
@@ -806,7 +283,7 @@
                     <br><strong>Keywords:</strong> Homogenization, oscillating Neumann data, pinning, free boundary, viscosity solutions
                   </div>
                   <div class="paper-links">
-                    <a href="https://doi.org/10.1007/s00205-026-02188-2" target="_blank">DOI</a> | <a href="https://arxiv.org/abs/2505.17298" target="_blank">arXiv</a>
+                    <a class="paper-chip" href="https://doi.org/10.1007/s00205-026-02188-2" target="_blank">DOI</a> <a class="paper-chip" href="https://arxiv.org/abs/2505.17298" target="_blank">arXiv</a>
                   </div>
                 </div>
 
@@ -819,11 +296,11 @@
                     Joint with William Feldman, Journal de Mathématiques Pures et Appliquées, Volume 209, May 2026, 103863
                   </div>
                   <div class="paper-abstract">
-                    <strong>Abstract:</strong> We study the regularity and comparison principle for a gradient degenerate Neumann problem. The problem is a generalization of the Signorini or thin obstacle problem which appears in the study of certain singular anisotropic free boundary problems arising from homogenization. In scaling terms, the problem is critical since the gradient degeneracy and the Neumann PDE operator are of the same order. We show the (optimal) \(C^{1,\frac{1}{2}}\) regularity in dimension \(d=2\) and we show the same regularity result in \(d\geq 3\) conditional on the assumption that the degenerate values of the solution do not accumulate. We also prove a comparison principle characterizing minimal supersolutions, which we believe will have applications to homogenization and other related scaling limits.
+                    <strong>Abstract:</strong> We study the regularity and comparison principle for a gradient degenerate Neumann problem. The problem is a generalization of the Signorini or thin obstacle problem which appears in the study of certain singular anisotropic free boundary problems arising from homogenization. In scaling terms, the problem is critical since the gradient degeneracy and the Neumann PDE operator are of the same order. We show the (optimal) <math class="paper-math" display="inline" aria-label="C^(1,½)"><msup><mi>C</mi><mrow><mn>1</mn><mo>,</mo><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></msup></math> regularity in dimension <math class="paper-math" display="inline" aria-label="d = 2"><mi>d</mi><mo>=</mo><mn>2</mn></math> and we show the same regularity result in <math class="paper-math" display="inline" aria-label="d ≥ 3"><mi>d</mi><mo>≥</mo><mn>3</mn></math> conditional on the assumption that the degenerate values of the solution do not accumulate. We also prove a comparison principle characterizing minimal supersolutions, which we believe will have applications to homogenization and other related scaling limits.
                     <br><strong>Keywords:</strong> Free boundary problem, Signorini problem, regularity theory, comparison principle, gradient degeneracy
                   </div>
                   <div class="paper-links">
-                    <a href="https://doi.org/10.1016/j.matpur.2026.103863" target="_blank">DOI</a> | <a href="https://arxiv.org/abs/2406.06614" target="_blank">arXiv</a>
+                    <a class="paper-chip" href="https://doi.org/10.1016/j.matpur.2026.103863" target="_blank">DOI</a> <a class="paper-chip" href="https://arxiv.org/abs/2406.06614" target="_blank">arXiv</a>
                   </div>
                 </div>
 
@@ -840,7 +317,7 @@
                     <br><strong>Keywords:</strong> Mean curvature flow, gradient flow, metric space of curves, calculus of variations
                   </div>
                   <div class="paper-links">
-                    <a href="https://pubs.ams.org/journals/proc/2026-154-06/S0002-9939-2026-16572-3" target="_blank">DOI</a> | <a href="https://arxiv.org/abs/2212.03701" target="_blank">arXiv</a>
+                    <a class="paper-chip" href="https://pubs.ams.org/journals/proc/2026-154-06/S0002-9939-2026-16572-3" target="_blank">DOI</a> <a class="paper-chip" href="https://arxiv.org/abs/2212.03701" target="_blank">arXiv</a>
                   </div>
                 </div>
 
@@ -857,7 +334,7 @@
                     <br><strong>Keywords:</strong> Homogenization, effective boundary conditions, diffusion tensor, thin layers, reaction-diffusion
                   </div>
                   <div class="paper-links">
-                    <a href="https://doi.org/10.1016/j.jde.2021.02.024" target="_blank">DOI</a> | <a href="https://arxiv.org/abs/2010.12541" target="_blank">arXiv</a>
+                    <a class="paper-chip" href="https://doi.org/10.1016/j.jde.2021.02.024" target="_blank">DOI</a> <a class="paper-chip" href="https://arxiv.org/abs/2010.12541" target="_blank">arXiv</a>
                   </div>
                 </div>
               </div>
@@ -876,28 +353,28 @@
                     Joint with Xin Fu, arXiv: 2612.10563
                   </div>
                   <div class="paper-abstract">
-                    <strong>Abstract:</strong> For every uniformly elliptic periodic tensor, we identify a perturbation direction along which the associated elliptic operator has no flat bands except at countably many parameter values. Consequently, the tensors with this property form a dense \(G_\delta\) set in \(L^\infty\) and in \(C^m\) for every \(m\geq 0\). The appendix points to a reading guide that organizes 577 classes of related partial results by 16 proof strategies.
+                    <strong>Abstract:</strong> For every uniformly elliptic periodic tensor, we identify a perturbation direction along which the associated elliptic operator has no flat bands except at countably many parameter values. Consequently, the tensors with this property form a dense <math class="paper-math" display="inline" aria-label="G_δ"><msub><mi>G</mi><mi>δ</mi></msub></math> set in <math class="paper-math" display="inline" aria-label="L^∞"><msup><mi>L</mi><mo>∞</mo></msup></math> and in <math class="paper-math" display="inline" aria-label="Cᵐ"><msup><mi>C</mi><mi>m</mi></msup></math> for every <math class="paper-math" display="inline" aria-label="m ≥ 0"><mi>m</mi><mo>≥</mo><mn>0</mn></math>. The appendix points to a reading guide that organizes 577 classes of related partial results by 16 proof strategies.
                     <br><strong>Keywords:</strong> Periodic elliptic operators, Bloch–Floquet theory, flat bands, absolute continuity, analytic perturbation theory, genericity
                   </div>
                   <div class="paper-links">
-                    <a href="https://arxiv.org/abs/2612.10563" target="_blank">arXiv</a>
+                    <a class="paper-chip" href="https://arxiv.org/abs/2612.10563" target="_blank">arXiv</a>
                   </div>
                 </div>
 
                 <!-- Preprint 2 -->
                 <div class="paper-item">
                   <div class="paper-title">
-                    <b>Uniform boundary observability for periodic wave equations with low frequency exponent \(4/3\)</b>
+                    <b>Uniform boundary observability for periodic wave equations with low frequency exponent <math class="paper-math" display="inline" aria-label="4/3"><mn>4</mn><mo lspace="0em" rspace="0em">/</mo><mn>3</mn></math></b>
                   </div>
                   <div class="paper-meta">
                     Joint with Jinping Zhuge, arXiv: 2611.04661
                   </div>
                   <div class="paper-abstract">
-                    <strong>Abstract:</strong> We study boundary observability for Dirichlet wave equations with symmetric, periodic coefficients in bounded \(C^{2,1}\) domains of dimension \(d\ge2\). We establish two-sided observability estimates, uniform in the oscillation scale \(\varepsilon\), for initial data generated by eigenfunctions with eigenvalues at most \(\delta\varepsilon^{-4/3}\) with some small factor \(\delta\). The proof reduces wave observability to boundary gradient estimates for narrow spectral clusters. These estimates are obtained using a second-order expansion and a uniform commutator estimate for harmonic extension in boundary layers.
+                    <strong>Abstract:</strong> We study boundary observability for Dirichlet wave equations with symmetric, periodic coefficients in bounded <math class="paper-math" display="inline" aria-label="C^(2,1)"><msup><mi>C</mi><mrow><mn>2</mn><mo>,</mo><mn>1</mn></mrow></msup></math> domains of dimension <math class="paper-math" display="inline" aria-label="d ≥ 2"><mi>d</mi><mo>≥</mo><mn>2</mn></math>. We establish two-sided observability estimates, uniform in the oscillation scale <math class="paper-math" display="inline" aria-label="ε"><mi>ε</mi></math>, for initial data generated by eigenfunctions with eigenvalues at most <math class="paper-math" display="inline" aria-label="δε^(−4/3)"><mi>δ</mi><msup><mi>ε</mi><mrow><mo>−</mo><mn>4</mn><mo lspace="0em" rspace="0em">/</mo><mn>3</mn></mrow></msup></math> with some small factor <math class="paper-math" display="inline" aria-label="δ"><mi>δ</mi></math>. The proof reduces wave observability to boundary gradient estimates for narrow spectral clusters. These estimates are obtained using a second-order expansion and a uniform commutator estimate for harmonic extension in boundary layers.
                     <br><strong>Keywords:</strong> Boundary observability, periodic homogenization, wave equation, spectral clusters, harmonic extension
                   </div>
                   <div class="paper-links">
-                    <a href="https://arxiv.org/abs/2611.04661" target="_blank">arXiv</a>
+                    <a class="paper-chip" href="https://arxiv.org/abs/2611.04661" target="_blank">arXiv</a>
                   </div>
                 </div>
 
@@ -914,7 +391,7 @@
                     <br><strong>Keywords:</strong> Steklov eigenvalues, perforated manifolds, homogenization, spectral geometry, Coulomb interaction
                   </div>
                   <div class="paper-links">
-                    <a href="https://arxiv.org/abs/2607.25211" target="_blank">arXiv</a>
+                    <a class="paper-chip" href="https://arxiv.org/abs/2607.25211" target="_blank">arXiv</a>
                   </div>
                 </div>
 
@@ -931,7 +408,7 @@
                     <br><strong>Keywords:</strong> t-SNE, data visualization, continuum limit, machine learning, variational problem
                   </div>
                   <div class="paper-links">
-                    <a href="https://arxiv.org/abs/2604.12041" target="_blank">arXiv</a>
+                    <a class="paper-chip" href="https://arxiv.org/abs/2604.12041" target="_blank">arXiv</a>
                   </div>
                 </div>
               </div>
@@ -954,11 +431,7 @@
                   In a proof, the two words “by compactness” can hide the hardest step. slop2steps explains which set is compact, why it is compact, and what follows. It flags gaps in the argument and reminds you what a symbol means when it reappears.
                   <p>Give the agent a PDF, LaTeX file, or Markdown document and tell it what you already know. It arranges the material so you can read straight through. Open the note with a file-editing agent and type <code>go</code> for the next step. Ask a question at any point and the agent saves your question and its answer beneath that step.</p>
                 </div>
-                <div class="paper-links">
-                  <a class="paper-chip" href="https://github.com/zhongganpage/slop2steps" target="_blank" rel="noopener">GitHub</a>
-                  <a class="paper-chip" href="https://github.com/zhongganpage/slop2steps#install" target="_blank" rel="noopener">Install</a>
-                  <a class="paper-chip" href="https://github.com/zhongganpage/slop2steps/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>
-                </div>
+                <div class="paper-links"><a class="paper-chip" href="https://github.com/zhongganpage/slop2steps" target="_blank" rel="noopener">GitHub</a></div>
               </div>
               <!-- AI Repository 4 -->
               <div class="paper-item">
@@ -969,14 +442,10 @@
                   GitHub: zhongganpage/lean-formalization-generic-no-flat-band-conjecture (public) · Lean 4 formalization
                 </div>
                 <div class="paper-abstract">
-                  <strong>About:</strong> A Lean 4 formalization of two results for second-order periodic elliptic operators. Along a constant diagonal-entry or identity perturbation, flat bands can occur at only countably many admissible parameters. The tensors with no flat bands form a dense \(G_\delta\) set in \(L^\infty\), \(C^m\), and \(C^\infty\), including within classes with prescribed ellipticity bounds. The repository also includes a guide that groups 577 classes of related results into 16 proof strategies.
+                  <strong>About:</strong> A Lean 4 formalization of two results for second-order periodic elliptic operators. Along a constant diagonal-entry or identity perturbation, flat bands can occur at only countably many admissible parameters. The tensors with no flat bands form a dense <math class="paper-math" display="inline" aria-label="G_δ"><msub><mi>G</mi><mi>δ</mi></msub></math> set in <math class="paper-math" display="inline" aria-label="L^∞"><msup><mi>L</mi><mo>∞</mo></msup></math>, <math class="paper-math" display="inline" aria-label="Cᵐ"><msup><mi>C</mi><mi>m</mi></msup></math>, and <math class="paper-math" display="inline" aria-label="C^∞"><msup><mi>C</mi><mo>∞</mo></msup></math>, including within classes with prescribed ellipticity bounds. The repository also includes a guide that groups 577 classes of related results into 16 proof strategies.
                   <br><strong>Keywords:</strong> Lean formalization, periodic elliptic operators, Bloch–Floquet theory, flat bands, genericity
                 </div>
-                <div class="paper-links">
-                  <a href="https://github.com/zhongganpage/lean-formalization-generic-no-flat-band-conjecture" target="_blank" rel="noopener">GitHub</a>
-                  <a href="https://github.com/zhongganpage/lean-formalization-generic-no-flat-band-conjecture/blob/main/NO_FLAT_BAND_PROOF_CLUSTERS.md" target="_blank" rel="noopener">Proof strategy guide</a>
-                  <a href="https://arxiv.org/abs/2612.10563" target="_blank" rel="noopener">Related preprint</a>
-                </div>
+                <div class="paper-links"><a class="paper-chip" href="https://github.com/zhongganpage/lean-formalization-generic-no-flat-band-conjecture" target="_blank" rel="noopener">GitHub</a></div>
               </div>
               <!-- AI Repository 3 -->
               <div class="paper-item">
@@ -991,11 +460,7 @@
                   <br><strong>Source:</strong> Based on the <a href="https://github.com/openai/math/tree/main/preprints/The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026" target="_blank" rel="noopener">OpenAI Math preprint and exact certificate materials</a>.
                   <br><strong>Keywords:</strong> Free-boundary problems, Bernoulli minimizers, sum-of-squares certificates, exact arithmetic, interactive visualization
                 </div>
-                <div class="paper-links">
-                  <a href="https://github.com/zhongganpage/visualizations" target="_blank" rel="noopener">GitHub</a>
-                  <a href="https://zhongganpage.github.io/visualizations/bernoulli-cancellation-atlas.html" target="_blank" rel="noopener">Open live diagram</a>
-                  <a href="https://github.com/openai/math/tree/main/preprints/The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026" target="_blank" rel="noopener">Source preprint</a>
-                </div>
+                <div class="paper-links"><a class="paper-chip" href="https://github.com/zhongganpage/visualizations" target="_blank" rel="noopener">GitHub</a></div>
               </div>
               <!-- AI Repository 1 -->
               <div class="paper-item">
@@ -1009,9 +474,7 @@
                   <strong>About:</strong> A rough mathematical idea goes in; attacked, reviewed, and Lean-digested mathematics comes out &mdash; a manuscript at a milestone, never a certificate. Fixed 138-minute rounds (139 from round 3) run Creator (idea generation with dependency-graph bridging workers) &rarr; Producer (report triples + a route-revision lane) &rarr; Selector (adversarial panel + a 3-worker decision swarm), with a mandated Lean formalization pipeline running across rounds. Nothing the project learns is thrown away: failed work is fragmented and revived, and [Formalized] lean pieces become un-overturnable premises. A milestone needs full consensus (3/3 + 3/3) with the goal node reachable on the dependency graph.
                   <br><strong>Keywords:</strong> Multi-agent systems, theorem proving, LLM agents, adversarial review, Lean formalization, mathematical research
                 </div>
-                <div class="paper-links">
-                  <a href="https://github.com/zhongganpage/Spell-Explore" target="_blank">GitHub</a>
-                </div>
+                <div class="paper-links"><a class="paper-chip" href="https://github.com/zhongganpage/Spell-Explore" target="_blank">GitHub</a></div>
               </div>
               <!-- AI Repository 2 -->
               <div class="paper-item">
@@ -1025,9 +488,7 @@
                   <strong>About:</strong> A protocol that turns a rough mathematical idea into a reviewed manuscript using distrustful AI agents, in bounded runs you choose at project start &mdash; quick 30 min, medium 60 min, long 2 h, superlong 4 h &mdash; with human decisions between runs. Every run ends with a deliverable and a decision list for the user; the dossier carries the state across runs.
                   <br><strong>Keywords:</strong> Multi-agent systems, theorem proving, LLM agents, adversarial review, mathematical research
                 </div>
-                <div class="paper-links">
-                  <a href="https://github.com/zhongganpage/Spell" target="_blank">GitHub</a>
-                </div>
+                <div class="paper-links"><a class="paper-chip" href="https://github.com/zhongganpage/Spell" target="_blank">GitHub</a></div>
               </div>
 
             </div>
@@ -1057,7 +518,7 @@ The second project (Chapters 3–4), joint with William Feldman, studies homogen
 The third project (Chapter 5) addresses whether mean curvature flow can be realized as a genuine gradient flow under a nondegenerate metric. We prove definitively that, for two natural metric structures on planar curves, no such gradient flow representation exists.
                 </div>
                 <div class="paper-links">
-                  <a href="./papers/Dissertation_Zhonggan_Revised.pdf" target="_blank">[PDF] Download Dissertation</a>
+                  <a href="https://zhongganpage.github.io/papers/Dissertation_Zhonggan_Revised.pdf" target="_blank">[PDF] Download Dissertation</a>
                 </div>
               </div>
 
@@ -1075,7 +536,7 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
                   <strong>Abstract:</strong> This thesis investigates reaction-diffusion systems where diffusion is highly enhanced in thin layers. Using homogenization techniques, we derive effective interface conditions and analyze the limiting behavior of solutions.
                 </div>
                 <div class="paper-links">
-                  <a href="./papers/Master_Degree_Thesis.pdf" target="_blank">[PDF] Download Thesis</a>
+                  <a href="https://zhongganpage.github.io/papers/Master_Degree_Thesis.pdf" target="_blank">[PDF] Download Thesis</a>
                 </div>
               </div>
             </div>
@@ -1083,31 +544,17 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
         </div>
 
         <!-- EDUCATION 面板 -->
-        <div id="education-panel" class="panel w3-container w3-margin-top-4 w3-cursive" style="display:none;">
-          <h2 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">EDUCATION</h2>
-          <div class="w3-container w3-margin-top-2">
-            <div style="font-weight: 500;">
-              <div class="education-list" style="margin-bottom: 1.8rem;">
-                <h4 style="margin-bottom: 0.2rem; color:#2c3e66;">🎓 University of Utah, PhD in Mathematics</h4>
-                <p style="margin-top: 0; color:#555;">Aug 2021 – Apr 2026</p>
-               </div>
-              <div class="education-list" style="margin-bottom: 1.8rem;">
-                <h4 style="margin-bottom: 0.2rem; color:#2c3e66;">🏫 Southern University of Science and Technology (SUSTech), Master of Mathematics</h4>
-                <p style="margin-top: 0; color:#555;">Sep 2019 – Jun 2021</p>
-              </div>
-              <div class="education-list" style="margin-bottom: 1.2rem;">
-                <h4 style="margin-bottom: 0.2rem; color:#2c3e66;">🌱 Southern University of Science and Technology (SUSTech), Bachelor of Mathematics</h4>
-                <p style="margin-top: 0; color:#555;">Sep 2015 – Jun 2019</p>
-                </div>
-            </div>
-          </div>
-        </div>
+        
 
         <!-- MISCELLANEOUS 面板：卡片样式 -->
         <div id="misc-panel" class="panel w3-container w3-margin-top-4 w3-cursive" style="display:none;">
-          <h2 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">NOTES, SLIDES & VIDEOS</h2>
+          <h2 class="w3-border-bottom w3-border-amber" style="border-width: 3px !important;">MISCELLANEOUS</h2>
           <div class="w3-container w3-margin-top-2">
             <div class="papers-list">
+<a class="paper-item cv-item" href="https://zhongganpage.github.io/cv/CV_Zhonggan_20260729.pdf" target="_blank" rel="noopener" download="CV_Zhonggan_20260729.pdf">
+  <span class="paper-title"><b>Curriculum vitae</b></span>
+  <span class="cv-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download CV (PDF)</span>
+</a>
               <div class="paper-item">
                 <div class="paper-title">
                   <b>[SLIDE] Attainability of the singular Wiener bound and leaf venation patterns</b>
@@ -1119,7 +566,7 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
                   <strong>Abstract:</strong> This talk presents recent progress on the attainability of the singular Wiener bound in homogenization theory and its connection to optimal leaf venation patterns.
                 </div>
                 <div class="paper-links">
-                  <a href="./papers/SingularWienerBound.pdf" target="_blank" download="SingularWienerBound.pdf">Download PDF</a>
+                  <a href="https://zhongganpage.github.io/papers/SingularWienerBound.pdf" target="_blank" download="SingularWienerBound.pdf">Download PDF</a>
                 </div>
               </div>
 
@@ -1149,7 +596,7 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
                   <strong>摘要：</strong> 介绍了一类类似 Signorini 问题的梯度退化型自由边界问题，并给出最优正则性结果。报告内容涵盖问题背景、主要定理和证明思路。
                 </div>
                 <div class="paper-links">
-                  <a href="./papers/slideonsignorini.pdf" target="_blank" download="slideonsignorinitypeprob.pdf">Download PDF</a>
+                  <a href="https://zhongganpage.github.io/papers/slideonsignorini.pdf" target="_blank" download="slideonsignorinitypeprob.pdf">Download PDF</a>
                 </div>
               </div>
 
@@ -1164,7 +611,7 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
                   <strong>摘要：</strong> 试讲内容：大偏差原理的基本思想及其与梯度流的关系，重点讨论了变分方法和收敛性，并给出了若干应用示例。
                 </div>
                 <div class="paper-links">
-                  <a href="./papers/ldpandgf.pdf" target="_blank" download="大偏差原理与梯度流试讲.pdf">Download PDF</a>
+                  <a href="https://zhongganpage.github.io/papers/ldpandgf.pdf" target="_blank" download="大偏差原理与梯度流试讲.pdf">Download PDF</a>
                 </div>
               </div>
 
@@ -1179,7 +626,7 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
                   <strong>Abstract:</strong> Comprehensive lecture notes covering elliptic and parabolic PDE theory, Sobolev spaces, weak solutions, and applications to reaction-diffusion systems. Compiled during undergraduate studies.
                 </div>
                 <div class="paper-links">
-                  <a href="./papers/PDE_IN_SUSTECH.pdf" target="_blank" download="Notes_on_partial_differential_equations:_2018-2019.pdf">Download PDF</a>
+                  <a href="https://zhongganpage.github.io/papers/PDE_IN_SUSTECH.pdf" target="_blank" download="Notes_on_partial_differential_equations:_2018-2019.pdf">Download PDF</a>
                 </div>
               </div>
             </div>
@@ -1190,36 +637,9 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
     </section>
   </section>
 
-  <div id="bottom-poem" class="w3-container w3-cursive">
-    <p style="margin:0;"> 摸鱼中... </p>
-  </div>
+  
 
   <script>
-    function updateBottomPoemVisibility() {
-      const bottomPoem = document.getElementById('bottom-poem');
-      if (!bottomPoem) return;
-      if (window.scrollY + window.innerHeight >= document.body.scrollHeight - 50) {
-        bottomPoem.style.opacity = '1';
-        bottomPoem.style.pointerEvents = 'auto';
-      } else {
-        bottomPoem.style.opacity = '0';
-        bottomPoem.style.pointerEvents = 'none';
-      }
-    }
-
-    window.addEventListener('scroll', updateBottomPoemVisibility);
-    window.addEventListener('resize', updateBottomPoemVisibility);
-    window.addEventListener('load', updateBottomPoemVisibility);
-
-    function toggleNavigation() {
-      let nav = document.getElementById("mobile-nav");
-      if (nav.classList.contains('w3-show')) {
-        nav.classList.remove('w3-show');
-      } else { 
-        nav.classList.add('w3-show');
-      }
-    }
-
     function showPanel(panelName) {
       const panels = document.querySelectorAll('.panel');
       panels.forEach(p => p.style.display = 'none');
@@ -1242,6 +662,11 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
       });
 
       // 更新移动端导航高亮
+      const shortcut = document.querySelector('.mobile-research');
+      const inResearch = panelName === 'research';
+      shortcut.textContent = inResearch ? 'Home' : 'Research';
+      shortcut.setAttribute('href', inResearch ? '#home' : '#research');
+
       const mobileLinks = document.querySelectorAll('#mobile-nav a');
       mobileLinks.forEach(link => {
         link.classList.remove('w3-text-green', 'w3-border-green');
@@ -1256,7 +681,7 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
       overlay.className = 'paper-overlay';
       document.body.appendChild(overlay);
 
-      const cards = Array.from(document.querySelectorAll('.paper-item'));
+      const cards = Array.from(document.querySelectorAll('.paper-item:not(.cv-item)'));
       let activeCard = null;
 
       function closeExpandedCard() {
@@ -1268,87 +693,17 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
       }
 
       cards.forEach(function (card) {
-        const isResearch = card.closest('.research-section') !== null;
-
-        var trigger;
-        var returnBtn;
-
-        // Keep links that are already formatted as chips.
-        if (isResearch && !card.querySelector('.paper-links .paper-chip')) {
-          let paperLinks = card.querySelector('.paper-links');
-          if (!paperLinks) {
-            paperLinks = document.createElement('div');
-            paperLinks.className = 'paper-links';
-            card.appendChild(paperLinks);
-          }
-
-          const doiLink = Array.from(card.querySelectorAll('a')).find(function (link) {
-            return (link.textContent || '').trim().toLowerCase() === 'doi';
-          });
-          const arxivLink = Array.from(card.querySelectorAll('a')).find(function (link) {
-            return (link.textContent || '').trim().toLowerCase() === 'arxiv';
-          });
-
-          paperLinks.innerHTML = '';
-
-          if (doiLink) {
-            const doiChip = doiLink.cloneNode(true);
-            doiChip.classList.add('paper-chip');
-            paperLinks.appendChild(doiChip);
-          }
-
-          if (arxivLink) {
-            const arxivChip = arxivLink.cloneNode(true);
-            arxivChip.classList.add('paper-chip');
-            paperLinks.appendChild(arxivChip);
-          }
-
-          // 保留其他链接（如 GitHub）作为 chip
-          const otherLinks = Array.from(card.querySelectorAll('a')).filter(function (link) {
-            const t = (link.textContent || '').trim().toLowerCase();
-            return t !== 'doi' && t !== 'arxiv';
-          });
-          otherLinks.forEach(function (link) {
-            const chip = link.cloneNode(true);
-            chip.classList.add('paper-chip');
-            paperLinks.appendChild(chip);
-          });
-
-          trigger = document.createElement('a');
-          trigger.href = '#';
-          trigger.className = 'paper-chip paper-abstract-trigger';
-          trigger.textContent = 'Abstract';
-          paperLinks.appendChild(trigger);
-
-          returnBtn = document.createElement('a');
-          returnBtn.href = '#';
-          returnBtn.className = 'paper-return-trigger';
-          returnBtn.textContent = 'return';
-          paperLinks.appendChild(returnBtn);
-        } else {
-          let paperLinks = card.querySelector('.paper-links');
-          if (!paperLinks) {
-            paperLinks = document.createElement('div');
-            paperLinks.className = 'paper-links';
-            card.appendChild(paperLinks);
-          }
-
-          if (!card.querySelector('.paper-abstract-trigger')) {
-            trigger = document.createElement('a');
-            trigger.href = '#';
-            trigger.className = 'paper-chip paper-abstract-trigger';
-            trigger.textContent = 'Abstract';
-            paperLinks.appendChild(trigger);
-          } else {
-            trigger = card.querySelector('.paper-abstract-trigger');
-          }
-
-          returnBtn = document.createElement('a');
-          returnBtn.href = '#';
-          returnBtn.className = 'paper-return-trigger';
-          returnBtn.textContent = 'return';
-          paperLinks.appendChild(returnBtn);
-        }
+        const paperLinks = card.querySelector('.paper-links');
+        if (!paperLinks || !card.querySelector('.paper-abstract')) return;
+        const trigger = document.createElement('a');
+        trigger.href = '#';
+        trigger.className = 'paper-chip paper-abstract-trigger';
+        trigger.textContent = 'Abstract';
+        const returnBtn = document.createElement('a');
+        returnBtn.href = '#';
+        returnBtn.className = 'paper-return-trigger';
+        returnBtn.textContent = card.closest('#thesis-panel') ? 'return' : 'Close';
+        paperLinks.append(trigger, returnBtn);
 
         trigger.addEventListener('click', function (event) {
           event.preventDefault();
@@ -1386,19 +741,20 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
   <script>
     (function() {
       const originalShowPanel = window.showPanel;
-      const validPanels = ['home', 'research', 'thesis', 'education', 'misc'];
+      const validPanels = ['home', 'research', 'thesis', 'misc'];
 
       window.showPanel = function(panelName) {
         let targetPanel = validPanels.includes(panelName) ? panelName : 'home';
         originalShowPanel(targetPanel);
         const newHash = targetPanel;
         if (window.location.hash !== '#' + newHash) {
-          history.replaceState(null, '', '#' + newHash);
+          try { history.replaceState(null, '', '#' + newHash); } catch(e) { /* local preview */ }
         }
       };
 
       function restorePanelFromHash() {
         let rawHash = window.location.hash.slice(1);
+        if(rawHash==='education'){originalShowPanel('home');document.dispatchEvent(new Event('open-education'));return;}
         const project = document.getElementById(rawHash);
         if (project && project.matches('.ai-repositories .paper-item')) {
           originalShowPanel('research');
@@ -1408,7 +764,7 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
         let panelToShow = validPanels.includes(rawHash) ? rawHash : 'home';
         if (!validPanels.includes(rawHash)) {
           if (window.location.hash !== '#home') {
-            history.replaceState(null, '', '#home');
+            try { history.replaceState(null, '', '#home'); } catch(e) { /* local preview */ }
           }
         }
         window.showPanel(panelToShow);
@@ -1426,5 +782,6 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
       };
     })();
   </script>
+<script src="assets/home-gallery.js?v=349d36745c"></script>
 </body>
 </html>
