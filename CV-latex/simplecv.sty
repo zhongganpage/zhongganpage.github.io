@@ -1,26 +1,14 @@
 \ProvidesPackage{simplecv}
 
 % Packages
-\usepackage[cm]{fullpage}                   % Margins
+\usepackage[margin=1.5cm,includefoot]{geometry} % Margins
 \usepackage[hidelinks]{hyperref}            % Hyperlinks
 \usepackage{titlesec}                       % Title formatting
-\usepackage{subfiles}                       % File importing
 \usepackage{multicol}                       % Multiple columns
 \usepackage[usenames,dvipsnames]{xcolor}    % Coloring
 \usepackage{enumitem}                       % List customization
-\usepackage{lastpage}                       % Page numbering
 \usepackage{fancyhdr}                       % Footers
-\usepackage[russian,english]{babel}         % Language styles
 \usepackage{graphicx}                       % Importing graphics
-\usepackage[export]{adjustbox}              % Aligning margins
-
-% % Chinese
-% \usepackage{xeCJK}
-% \setCJKmainfont{BabelStone Han}
-
-% % Cyrillic/Russian
-% \usepackage{hyphenat}
-% \babelfont{rm}{Droid Sans}
 
 % Styling
 \pagestyle{fancy}
@@ -31,10 +19,6 @@
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
-
-% Quotes
-\usepackage[autostyle,english=american]{csquotes}
-\MakeOuterQuote{"}
 
 % Hyperlinks
 % \newcommand{\link}[2]{\href{#1}{\underline{\smash{#2}}}}
@@ -66,7 +50,7 @@
     \vspace*{\fill}
     \Huge \textcolor{color-title}{#1}
     \end{minipage}
-    \begin{minipage}[t]{0.35\textwidth}
+    \begin{minipage}[t]{0.39\textwidth}
     \begin{flushright}
     #2
     \end{flushright}
@@ -103,7 +87,7 @@
     \vspace{-\smallskipamount}]
 
 % Footer
-\fancyfoot[R]{Page \thepage \hspace{1pt} of \pageref{LastPage}}
+\fancyfoot[R]{Page \thepage \hspace{1pt} of \csname @abspage@last\endcsname}
 
 % Lists
 \newcommand{\outerlist}[1]{
@@ -125,12 +109,13 @@
     \vspace{-\smallskipamount} \item[]\small{\textit{#4}}}
 
 \newcommand{\entrybig}[5][]{\item[#1]
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \begin{tabular*}{\linewidth}[t]{l@{\extracolsep{\fill}}r}
     #2 & #3 \\ {\small#4} & {\small #5} \\ \end{tabular*}}
 
 % Fill year
 \newcommand{\fillyear}[1]{\phantom{#1}}
 
+\ifdefined\mkbibnamegiven
 % Make author name bold: https://tex.stackexchange.com/a/327046
 \newcommand*{\boldname}[3]{%
   \def\lastname{#1}%
@@ -147,3 +132,4 @@
   \ifboolexpr{ ( test {\ifdefequal{\firstname}{\namepartgiven}} or test {\ifdefequal{\firstinit}{\namepartgiven}} ) and test {\ifdefequal{\lastname}{\namepartfamily}} }
   {\mkbibbold{#1}}{#1}%
 }
+\fi

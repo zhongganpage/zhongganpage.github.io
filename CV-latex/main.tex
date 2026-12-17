@@ -1,110 +1,63 @@
-
+% !TeX program = xelatex
 \documentclass[letterpaper,11pt]{article}
-
-% Choose bibliography style for formatting list of publications
-\usepackage[style=ieee,url=false,doi=false,maxbibnames=99,sorting=ydnt,dashed=false]{biblatex}
-\bibliography{papers}
-
-% Choose theme, e.g. black, RedViolet, ForestGreen, MidnightBlue
 \def\theme{MidnightBlue}
-
-% More predefined colors can be found in 
-% https://en.wikibooks.org/wiki/LaTeX/Colors
-% Example photograph taken from Wikimedia Commons
-% https://commons.wikimedia.org/wiki/File:Kiara_Krit_passport.jpg
-
 \usepackage{simplecv}
+\hypersetup{pdftitle={Zhonggan Huang — Curriculum Vitae},pdfauthor={Zhonggan Huang}}
 
-\boldname{Surname}{Name}{N.}
+% Use the TeX Live Chinese font, or the Windows system font with MiKTeX.
+\IfFileExists{FandolSong-Regular.otf}
+  {\font\universityfont="[FandolSong-Regular.otf]" at 10pt}
+  {\font\universityfont="Microsoft YaHei" at 10pt}
+\newcommand{\universitycn}[1]{{\universityfont #1}}
+\newcommand{\preprint}[3]{%
+  \entry{\textbf{#1}. Joint with #2.
+  \href{https://arxiv.org/abs/#3}{\textcolor{color-title}{arXiv:#3}} (2026).}}
+
+\titlespacing*{\section}{0pt}{13pt}{9pt}
+\setlist[enumerate]{parsep=0pt,itemsep=5pt}
+\setlist[itemize]{parsep=0pt}
 
 \begin{document}
-
-% Heading
 \headinginline{\texttt{Zhonggan Huang}}{
 Email: \email{huangzhonggan@westlake.edu.cn} \\
 Updated on: \today
 }
 
-% \headingphoto{Name Surname}{
-%     Website: \website{example.com} \\ 
-%     Email: \email{example@example.edu} \\
-%     LinkedIn: \linkedin{name-surname} \\
-%     GitHub: \github{example}
-% }{photo.jpg}
-
-% Page One
-\import{sections/}{researchinterests.tex}
-
-
-\import{sections/}{education.tex}
-%\import{sections/}{awards.tex}
-%\import{sections/}{teaching.tex}
-
-
-
-
-% \section{Preprints}
-
-% \orderedouterlist{
-
-
-
-
-
-
-
-
-% }
-\import{sections/}{awards.tex}
-
+\input{sections/researchinterests}
+\input{sections/education}
+\input{sections/awards}
 
 \section{Preprints}
- \orderedouterlist{
-
-  \entry{\textbf{Uniform boundary observability for periodic wave equations with low frequency exponent 4/3}, arXiv: 2611.04661 (2026). Joint with Jinping Zhuge}
-
-  \entry{\textbf{An indefinite Coulomb interaction from the Steklov spectrum of perforated manifolds}, arXiv preprint arXiv: 2607.25211 (2026). Joint with Raghavendra Venkatraman}
-
-  \entry{\textbf{On the continuum limit of t-SNE for data visualization}, arXiv preprint arXiv: 2604.12041 (2026). Joint with Jeff Calder, Ryan Murray and Adam Pickarski}
-
+\orderedouterlist{
+  \preprint{Absence of flat bands for generic periodic tensors}{Xin Fu}{2612.10563}
+  \preprint{Uniform boundary observability for periodic wave equations with low frequency exponent 4/3}{Jinping Zhuge}{2611.04661}
+  \preprint{An indefinite Coulomb interaction from the Steklov spectrum of perforated manifolds}{Raghavendra Venkatraman}{2607.25211}
+  \preprint{On the continuum limit of t-SNE for data visualization}{Jeff Calder, Ryan Murray and Adam Pickarski}{2604.12041}
 }
-
-
 
 \section{Publications}
  \orderedouterlist{
 
+\entry{\textbf{On the attainability of the singular Wiener bound}, \href{https://arxiv.org/abs/2508.08208}{\textcolor{color-title}{arXiv:2508.08208}} (2025). \emph{SIAM Journal on Mathematical Analysis}, Volume 58, Issue 4, August 2026, Pages 4184--4250, \href{https://doi.org/10.1137/25M1799131}{\textcolor{color-title}{doi:10.1137/25M1799131}}}
 
-  \entry{\textbf{On the attainability of the singular Wiener bound}, arXiv: 2508.08208 (2025). \emph{SIAM Journal on Mathematical Analysis}, Volume 58, Issue 4, August 2026, Pages 4184--4250, https://doi.org/10.1137/25M1799131}
+ \entry{\textbf{Homogenization of a vertical oscillating Neumann condition}, joint with William M. Feldman, {Archive for Rational Mechanics and Analysis, 250, 29 (2026). \href{https://doi.org/10.1007/s00205-026-02188-2}{\textcolor{color-title}{doi:10.1007/s00205-026-02188-2}}}}
 
- \entry{\textbf{Homogenization of a vertical oscillating Neumann condition}, joint with William M Feldman, {Archive for Rational Mechanics and Analysis, 250, 29 (2026). https://doi.org/10.1007/s00205-026-02188-2}}
+\entry{\textbf{Regularity theory of a gradient degenerate Neumann problem}, joint with William M. Feldman, Journal de Math\'{e}matiques Pures et Appliqu\'{e}es, Volume 209, May 2026, 103863, \href{https://doi.org/10.1016/j.matpur.2026.103863}{\textcolor{color-title}{doi:10.1016/j.matpur.2026.103863}}}
 
+ \entry{\textbf{Is mean curvature flow a gradient flow?} \href{https://arxiv.org/abs/2212.03701}{\textcolor{color-title}{arXiv:2212.03701}} (2022). \emph{Proceedings of the American Mathematical Society}, \href{https://doi.org/10.1090/proc/16572}{\textcolor{color-title}{doi:10.1090/proc/16572}}}
 
-
-  \entry{\textbf{Regularity theory of a gradient degenerate Neumann problem}, joint with William M Feldman, Journal de Math\'{e}matiques Pures et Appliqu\'{e}es, Volume 209, May 2026, 103863, https://doi.org/10.1016/j.matpur.2026.103863}
-
- \entry{\textbf{Is mean curvature flow a gradient flow?} arXiv: 2212.03701 (2022). \emph{Proceedings of American Mathematical Society}, DOI: https://doi.org/10.1090/proc/16572}
- 
-
- 
- \entry{\textbf{Homogenization of enhancing thin layers,} Journal of Differential Equations,
+\entry{\textbf{Homogenization of enhancing thin layers,} Journal of Differential Equations,
 Volume 282,
 2021,
-Pages 330-369,
+Pages 330--369,
 ISSN 0022-0396,
-https://doi.org/10.1016/j.jde.2021.02.024.}}
+\href{https://doi.org/10.1016/j.jde.2021.02.024}{\textcolor{color-title}{doi:10.1016/j.jde.2021.02.024}}.}}
 
-
-
-
-\import{sections/}{talks.tex}
-
-\import{sections/}{seminar.tex}
-
-\import{sections/}{teaching.tex}
-
-%\import{sections/}{graduatecourse.tex}
-
-
-% \import{sections/}{recommendations.tex}
+\clearpage
+\input{sections/talks}
+\clearpage
+\input{sections/seminar}
+\medskip
+\setlist[itemize]{parsep=3pt}
+\input{sections/teaching}
 \end{document}
