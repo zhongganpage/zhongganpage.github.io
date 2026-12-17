@@ -1229,6 +1229,9 @@ html:has(#picture-viewer[open]){overflow:hidden}
   .content-container>.panel{width:100%}
 }
 @media(width < 1024px){
+  /* Keep vertical scrolling and pinch zoom native, including the part of the
+     page exposed when the browser toolbar retracts under a short topic. */
+  html:has(.nav-center .tablink:first-child.nav-active){touch-action:pan-y pinch-zoom}
   .gallery-controls{display:none}
   .w3-hide-small{display:none!important}
   #profile{position:relative;inset:auto;width:100%;height:auto;overflow:visible;padding:0;
