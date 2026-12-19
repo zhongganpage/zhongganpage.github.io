@@ -144,11 +144,11 @@
                   </span>
                 </span>
               </span>
-              <span class="art-caption">Automatic remark of discussions</span>
+              <span class="art-caption">Q&amp;A saved automatically under Step 23</span>
             </span>
           </button>
           <span hidden id="proof-hint">Select the PDF stack to see Step 23. Select Step 23 to see a question about the highlighted text.</span>
-          <span hidden id="question-description">A reader selects “a subsequence” and asks “Why not the whole sequence?” The discussion is saved as a remark.</span>
+          <span hidden id="question-description">A reader selects “a subsequence” and asks “Why not the whole sequence?” The agent automatically saves the question and answer as a remark under Step 23 and confirms the location.</span>
           <div class="intro">
             <h1>slop<span>2</span>steps</h1>
             <p>Linearize your reading experience</p>
@@ -429,7 +429,8 @@
                 </div>
                 <div class="paper-abstract">
                   In a proof, the two words “by compactness” can hide the hardest step. slop2steps explains which set is compact, why it is compact, and what follows. It flags gaps in the argument and reminds you what a symbol means when it reappears.
-                  <p>Give the agent a PDF, LaTeX file, or Markdown document and tell it what you already know. It arranges the material so you can read straight through. Open the note with a file-editing agent and type <code>go</code> for the next step. Ask a question at any point and the agent saves your question and its answer beneath that step.</p>
+                  <p>Give the agent a PDF, LaTeX file, or Markdown document and tell it what you already know. It arranges the material so you can read straight through. Open the note with a file-editing agent and type <code>go</code> for the next step.</p>
+                  <p><strong>Every question and answer is saved automatically.</strong> The agent appends both to the relevant step as a numbered remark, checks the file, and tells you where to find it. For example, “Saved your question and my answer in <code>sobolev-v1.md</code> under Step 23 — <code>P004-S003</code> as <code>P004-S003-R002</code>.”</p>
                 </div>
                 <div class="paper-links"><a class="paper-chip" href="https://github.com/zhongganpage/slop2steps" target="_blank" rel="noopener">GitHub</a></div>
               </div>
@@ -679,7 +680,8 @@ The third project (Chapter 5) addresses whether mean curvature flow can be reali
     document.addEventListener('DOMContentLoaded', function () {
       const overlay = document.createElement('div');
       overlay.className = 'paper-overlay';
-      document.body.appendChild(overlay);
+      // Keep the backdrop in the same stacking context as the expanded card on mobile.
+      document.querySelector('.content-container').appendChild(overlay);
 
       const cards = Array.from(document.querySelectorAll('.paper-item:not(.cv-item)'));
       let activeCard = null;
